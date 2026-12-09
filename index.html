@@ -84,25 +84,31 @@ dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);bord
 form.f{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}form.f label{display:grid;gap:5px;color:var(--tx);font-size:13px;font-weight:500;align-content:start}form.f .w{grid-column:1/-1}
 form.f label small{display:block;color:var(--mu);font-size:12px;font-weight:400}
 form.f h2{margin:0}
-.err{color:var(--r);min-height:1.4em;grid-column:1/-1;margin:0}.acts{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
+.err{color:var(--r);min-height:1.4em;grid-column:1/-1;margin:0}.ok{color:var(--g);margin:0}
+#af .err,#af .ok{min-height:0}#af .seg{display:flex}#af .seg button{flex:1}#af .lnk{background:none;border:0;color:var(--mu);text-decoration:underline;height:auto;padding:4px}#af .btn:disabled{opacity:.5;cursor:default}.acts{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
 #auth{min-height:100vh;display:grid;place-items:center}#auth form{width:min(340px,90vw);display:grid;gap:12px}
 .empty{padding:40px 0;color:var(--mu);font-size:16px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--hi);border:1px solid var(--line);border-radius:10px;padding:10px 16px;display:flex;gap:16px;align-items:center;z-index:20;box-shadow:0 8px 24px #0008;max-width:92vw}
 #toast button{background:none;border:0;padding:0;color:var(--ac);font-weight:600}
 @media(max-width:1100px){.cards,.all{grid-template-columns:repeat(2,1fr)}.cards.c3{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1000px){.cols{grid-template-columns:1fr;gap:0}}
-@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px;z-index:9;background:var(--bg);border:0;border-top:1px solid var(--line)}.srch,.logo,.foot{display:none}nav{display:flex;flex:1}nav button{flex:1;flex-direction:column;gap:2px;font-size:11px;height:52px;padding:0;justify-content:center;align-items:center}main{padding:24px 18px 100px}h1{font-size:32px}#toast{bottom:76px}}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px;z-index:9;background:var(--bg);border:0;border-top:1px solid var(--line)}.srch,aside .logo,.foot{display:none}nav{display:flex;flex:1}nav button{flex:1;flex-direction:column;gap:2px;font-size:11px;height:52px;padding:0;justify-content:center;align-items:center}main{padding:24px 18px 100px}h1{font-size:32px}#toast{bottom:76px}}
 @media(max-width:640px){form.f{grid-template-columns:1fr}.cards.c3{grid-template-columns:1fr}.set label{flex-wrap:wrap}.br{grid-template-columns:90px 1fr 90px;gap:10px}}
 @media(max-width:420px){.cards,.all{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="auth" hidden>
- <form id="af"><div class="logo"><i></i>Statik</div>
-  <input id="au" placeholder="Identifiant" autocomplete="username" required>
-  <input id="ap" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
-  <p class="err" id="ae" role="alert"></p>
-  <button class="btn p">Se connecter</button><button type="button" class="btn" id="reg">Créer le compte</button>
+ <form id="af">
+  <div class="logo"><i></i>Statik</div>
+  <p class="note" style="margin:0 0 4px;font-size:15px">Suis tes lives TikTok et vois ta progression.</p>
+  <div class="seg" id="am" role="group" aria-label="Connexion ou création de compte"><button type="button" data-am="in" aria-pressed="true">Se connecter</button><button type="button" data-am="up" aria-pressed="false">Créer un compte</button></div>
+  <input id="an" placeholder="Ton prénom" autocomplete="given-name" maxlength="30" hidden>
+  <input id="au" type="email" placeholder="Adresse e-mail" autocomplete="email" required>
+  <input id="ap" type="password" placeholder="Mot de passe (6 caractères minimum)" autocomplete="current-password" required>
+  <p class="err" id="ae" role="alert"></p><p class="ok" id="ai" role="status"></p>
+  <button class="btn p" id="asub">Se connecter</button>
+  <button type="button" class="lnk" id="afg">Mot de passe oublié ?</button>
  </form>
 </div>
 <div class="app" id="app" hidden>
@@ -148,8 +154,30 @@ form.f h2{margin:0}
 <input type="file" id="file" accept=".json" hidden>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <script type="module">
-// Colle ici la config Firebase (projet statik-76759) pour activer comptes + Firestore. Sinon : mode local.
-const CFG={name:'Nathan',firebase:null};
+/* Pour activer les comptes : remplace null par la config de ton app web Firebase (projet statik-76759), par exemple
+   firebase:{apiKey:"…",authDomain:"statik-76759.firebaseapp.com",projectId:"statik-76759",storageBucket:"…",messagingSenderId:"…",appId:"…"}
+   Tant que c'est null, l'app marche sans compte : les données restent dans le navigateur. */
+const CFG=// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyA0t20eWuyEq83qCfS1gD8tM74Abi-L-hc",
+  authDomain: "statik-76759.firebaseapp.com",
+  projectId: "statik-76759",
+  storageBucket: "statik-76759.firebasestorage.app",
+  messagingSenderId: "904148403464",
+  appId: "1:904148403464:web:710f3a7ef7d1029c0b58bd",
+  measurementId: "G-FWYWBKYXYF"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
 const SL=['Matin','Après-midi','Soirée','Nuit'],SLH=['Matin (5 h – 12 h)','Après-midi (12 h – 18 h)','Soirée (18 h – 23 h)','Nuit (23 h – 5 h)'],SLA=['le matin','l’après-midi','la soirée','la nuit'];
 const DJ=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],DJF=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'],DJC=DJF.map(x=>x[0].toUpperCase()+x.slice(1));
 const PL={7:'les 7 derniers jours',30:'les 30 derniers jours',90:'les 90 derniers jours',0:'depuis le début'};
@@ -167,8 +195,10 @@ const D=864e5,dn=d=>{const[y,m,x]=d.split('-').map(Number);return Math.round(Dat
 const fdate=n=>{const d=new Date(n*D);return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',...(d.getUTCFullYear()!=new Date().getFullYear()?{year:'numeric'}:{}),timeZone:'UTC'})};
 const med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n?n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2:0};
 const plur=(n,w)=>n+' '+w+(n>1?'s':''),pl=(x,w)=>w+(x>=2?'s':''),pp=x=>nf(x)+' '+pl(x,'personne');
-const blank=()=>({lives:[],goal:{t:10000,s:0,steps:[1000,1500,2000,3000,5000],wk:7}});
-let S=blank(),ui={v:'dash',per:30,m:'spect',sort:['date',-1],q:'',all:false,det:false},fb=null,uid_=null,ed=null,who=CFG.name,synced=false,TR=[],CUM=new Map(),RB=new Map();
+const blank=(n='')=>({name:n,lives:[],goal:{t:10000,s:0,steps:[1000,1500,2000,3000,5000],wk:7}});
+const cleanName=s=>String(s||'').replace(/[\u0000-\u001f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,30),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+let S=blank(CFG.name),ui={v:'dash',per:30,m:'spect',sort:['date',-1],q:'',all:false,det:false},fb=null,uid_=null,email_='',ed=null,pendingName='',am='in',synced=false,TR=[],CUM=new Map(),RB=new Map();
+const nm=()=>S.name||CFG.name||'';
 
 /* Message qui s'affiche quelques secondes */
 let tt;
@@ -188,6 +218,7 @@ const mgoal=g=>{const d=blank().goal;if(!g)return d;let t=num(g.t),s=num(g.s);co
   return{t:t||d.t,s,steps:hs?g.steps.map(num).filter(n=>n>0):d.steps,wk:Math.min(7,Math.max(1,num(g.wk)||d.wk))}};
 const merge=d=>{
   if(!d)return;if(Array.isArray(d.lives))S.lives=d.lives.map(norm).filter(Boolean);
+  if(typeof d.name=='string'&&cleanName(d.name))S.name=cleanName(d.name);
   const g=d.goal||(d.goals&&d.goals.tiktok);if(g)S.goal=mgoal(g);
 };
 
@@ -202,13 +233,38 @@ async function initFb(){
   const B='https://www.gstatic.com/firebasejs/10.14.1/',[a,au,fs]=await Promise.all(['app','auth','firestore'].map(m=>import(B+'firebase-'+m+'.js')));
   const app=a.initializeApp(CFG.firebase);return{au,fs,auth:au.getAuth(app),db:fs.getFirestore(app)};
 }
-async function go(reg){
-  const u=$('#au').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,''),fn=reg?fb.au.createUserWithEmailAndPassword:fb.au.signInWithEmailAndPassword;
-  try{if(u.length<3)throw 0;await fn(fb.auth,u+'@statik.app',$('#ap').value)}
-  catch(x){$('#ae').textContent=x===0?'Ton identifiant doit avoir au moins 3 caractères.':'Connexion impossible. Vérifie ton identifiant et ton mot de passe (6 caractères au minimum).'}
+/* Connexion et comptes */
+const AERR={'auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'E-mail ou mot de passe incorrect.','auth/invalid-login-credentials':'E-mail ou mot de passe incorrect.',
+  'auth/email-already-in-use':'Cette adresse e-mail a déjà un compte. Essaie de te connecter.','auth/weak-password':'Le mot de passe doit avoir au moins 6 caractères.','auth/invalid-email':'Cette adresse e-mail n’est pas valide.',
+  'auth/missing-password':'Écris ton mot de passe.','auth/missing-email':'Écris ton adresse e-mail.','auth/too-many-requests':'Trop d’essais. Attends un peu, puis réessaie.','auth/network-request-failed':'Pas de connexion internet. Réessaie plus tard.',
+  'auth/operation-not-allowed':'La connexion par e-mail n’est pas activée dans Firebase.','auth/unauthorized-domain':'Ce site n’est pas autorisé dans Firebase (Authentication, Paramètres, Domaines autorisés).'};
+const aerr=x=>AERR[x&&x.code]||'Une erreur est survenue. Réessaie.';
+const err=m=>{$('#ae').textContent=m;$('#ai').textContent=''},okm=m=>{$('#ai').textContent=m;$('#ae').textContent=''};
+function setAm(m){am=m;const up=m=='up';document.querySelectorAll('#am button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.am==m));
+  $('#an').hidden=!up;$('#an').required=up;$('#afg').hidden=up;$('#asub').textContent=up?'Créer mon compte':'Se connecter';$('#ap').autocomplete=up?'new-password':'current-password';err('')}
+function showAuth(){$('#app').hidden=true;$('#auth').hidden=false;$('#ap').value=''}
+async function go(){
+  const em=$('#au').value.trim(),pwd=$('#ap').value,up=am=='up',name=cleanName($('#an').value);
+  err('');if(up&&!name){err('Écris ton prénom.');return}
+  $('#asub').disabled=true;
+  try{
+    if(up){pendingName=name;await fb.au.createUserWithEmailAndPassword(fb.auth,em,pwd);try{await fb.au.updateProfile(fb.auth.currentUser,{displayName:name})}catch(e){}}
+    else await fb.au.signInWithEmailAndPassword(fb.auth,em,pwd);
+  }catch(x){pendingName='';err(aerr(x))}
+  $('#asub').disabled=false;
 }
-function start(){$('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent=who;
-  $('#mode').textContent=fb?(synced?'Données enregistrées en ligne':'Hors ligne : tu ne peux pas modifier'):'Tes données restent dans ce navigateur';$('#out').hidden=!fb;render()}
+async function forgot(){
+  const em=$('#au').value.trim();
+  if(!em){err('Écris ton adresse e-mail, puis appuie sur « Mot de passe oublié ? ».');return}
+  try{await fb.au.sendPasswordResetEmail(fb.auth,em);okm('Si un compte existe avec cette adresse, un e-mail vient d’être envoyé. Regarde aussi dans les spams.')}catch(x){err(aerr(x))}
+}
+function importLocal(){ /* une seule fois par navigateur : proposer d'ajouter les lives gardés en local */
+  try{if(localStorage.getItem('statik-asked'))return;localStorage.setItem('statik-asked','1');
+    const d=JSON.parse(localStorage.getItem('statik-v3')||localStorage.getItem('statik-v2')||'null');
+    if(d&&Array.isArray(d.lives)&&d.lives.length&&confirm(`Tu as déjà ${plur(d.lives.length,'live')} enregistré${d.lives.length>1?'s':''} dans ce navigateur. Les ajouter à ton compte ?`)){const n=S.name;merge(d);S.name=n}}catch(e){}
+}
+function start(){$('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent=nm();
+  $('#mode').textContent=fb?(synced?'Connecté : '+email_:'Hors ligne : tu ne peux pas modifier'):'Tes données restent dans ce navigateur';$('#out').hidden=!fb;render()}
 
 /* Calculs */
 const st=L=>{const n=L.length,T=sum(L,'d'),V=sum(L,'v');return{n,h:T/60,v:V,di:sum(L,'di'),dn:sum(L,'dn'),fo:sum(L,'fo'),c:sum(L,'c'),l:sum(L,'l'),sh:sum(L,'sh'),u:sum(L,'u'),ac:sum(L,'ac'),
@@ -348,7 +404,7 @@ function vDash(){
   const L=sel(0).sort((a,b)=>ts(a)-ts(b)),A=st(L),B=st(sel(1)),last=S.lives.slice().sort((a,b)=>ts(b)-ts(a)).slice(0,5);
   const now=new Date(),date=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),hi=now.getHours()>=18?'Bonsoir':'Bonjour';
   const card=(em,t,val,p,k)=>`<div class="card"><span class="em">${em}</span><span class="t">${t}</span><b>${val}</b><p>${p}</p>${cmp(A[k],B[k])}</div>`;
-  return`<div class="head"><div><div class="cap">${date[0].toUpperCase()+date.slice(1)}</div><h1>${hi} ${esc(who)}.</h1><p class="say" style="margin:10px 0 0;color:var(--mu)">${A.n?`Sur ${PL[ui.per]} : <b>${plur(A.n,'live')}</b> et <b>${nf(A.fo)} ${pl(A.fo,'nouveau follower')}</b>.`:'Aucun live sur cette période.'}</p></div><button class="btn p" data-act="new">+ Nouveau live</button></div>${ctl()}
+  return`<div class="head"><div><div class="cap">${date[0].toUpperCase()+date.slice(1)}</div><h1>${hi} ${esc(nm())}.</h1><p class="say" style="margin:10px 0 0;color:var(--mu)">${A.n?`Sur ${PL[ui.per]} : <b>${plur(A.n,'live')}</b> et <b>${nf(A.fo)} ${pl(A.fo,'nouveau follower')}</b>.`:'Aucun live sur cette période.'}</p></div><button class="btn p" data-act="new">+ Nouveau live</button></div>${ctl()}
   <div class="cards">${card('👀','Personnes qui regardent',nf(A.a),'En moyenne, autant de personnes regardent ton live en même temps.','a')}${card('➕','Nouveaux followers',nf(A.fo),'Les personnes qui se sont abonnées pendant tes lives.','fo')}${card('⏱️','Temps passé par personne',fw(A.w),'Chaque personne reste ce temps-là, en moyenne.','w')}${card('💎','Diamants',nf(A.di),'Les cadeaux que les spectateurs t’ont faits.','di')}</div>
   <div class="ctl" style="margin-top:16px"><button class="btn" data-act="all">${ui.all?'Cacher les autres chiffres':'Voir tous les chiffres de TikTok'}</button></div>
   ${ui.all?`<div class="all">${KP.map(([t,k,f,e])=>`<div><span class="t">${t}</span><b>${f(A[k])}</b><p>${e}</p>${cmpS(A[k],B[k])}</div>`).join('')}</div><p class="note">Ce sont les mêmes noms que dans TikTok Studio, « Indicateurs clés ».</p>`:''}
@@ -410,6 +466,7 @@ function vAna(){
 function vData(){
   const gi=(k,t,h,lo,hi)=>`<label><span>${t}<small>${h}</small></span><input type="number" min="${lo}" max="${hi}" data-g="${k}" value="${S.goal[k]}"></label>`;
   return`<div class="head"><h1>Réglages</h1></div>
+  <section><h2>Ton compte</h2><div class="set"><label><span>Ton prénom<small>C’est le prénom affiché dans « Bonjour … ».</small></span><input id="nm" type="text" maxlength="30" value="${esc(nm())}" autocomplete="given-name"></label></div><div class="ctl" style="margin:12px 0 0"><button class="btn p" data-act="name">Changer mon prénom</button></div>${fb?`<p class="note">Connecté avec <b>${esc(email_)}</b>.</p><div class="ctl" style="margin:12px 0 0"><button class="btn" data-act="pwd">Changer mon mot de passe (par e-mail)</button><button class="btn" data-act="out">Se déconnecter</button></div>`:'<p class="note">Les comptes ne sont pas encore activés : tes données restent dans ce navigateur.</p>'}</section>
   <section><h2>Ton objectif</h2><div class="set">${gi('t','Ton grand objectif','Le nombre d’abonnés que tu veux atteindre.',1,1e9)}${gi('s','Tes abonnés au départ','Combien tu en avais avant ton premier live enregistré.',0,1e9)}<label><span>Tes étapes<small>Des petits objectifs, séparés par des virgules.</small></span><input type="text" data-g="steps" value="${S.goal.steps.join(', ')}" placeholder="1000, 1500, 2000"></label>${gi('wk','Jours de live par semaine','Combien de jours par semaine tu veux faire un live.',1,7)}</div><p class="note">Ton nombre d’abonnés = tes abonnés au départ + les nouveaux followers de chaque live. Si tu écris « Ton total d’abonnés » dans un live, c’est ce chiffre qui compte à partir de là.</p></section>
   <section><h2>Copie de sauvegarde</h2><div class="ctl" style="margin:0"><button class="btn" data-act="expJ">Faire une copie de mes données</button><button class="btn" data-act="expC">Exporter pour Excel (CSV)</button><button class="btn" data-act="imp">Remettre une copie</button></div><p class="note">Pour remettre une copie, choisis le fichier créé par « Faire une copie de mes données ». Les anciens lives Twitch sont ignorés.</p></section>
   <section><h2>Attention</h2><div class="ctl" style="margin:0"><button class="btn" data-act="demo">Charger des exemples</button><button class="btn d" data-act="clear">Tout effacer</button></div><p class="note">« Tout effacer » supprime tous tes lives, et on ne peut pas revenir en arrière.</p></section>`;
@@ -455,6 +512,13 @@ const acts={
   new:()=>openF(),
   all:()=>{ui.all=!ui.all;render()},
   det:()=>{ui.det=!ui.det;render()},
+  name:async()=>{const v=cleanName($('#nm').value);if(!v){toast('Écris ton prénom.');return}
+    if(fb&&!synced){toast('Tu ne peux pas changer ton prénom hors ligne.');return}
+    S.name=v;save();$('#who').textContent=v;
+    if(fb&&fb.auth.currentUser){try{await fb.au.updateProfile(fb.auth.currentUser,{displayName:v})}catch(e){}}
+    render();toast('C’est fait : tu t’appelles maintenant '+v+'.')},
+  pwd:async()=>{try{await fb.au.sendPasswordResetEmail(fb.auth,email_);toast('E-mail envoyé à '+email_+'. Regarde aussi dans les spams.')}catch(x){toast(aerr(x))}},
+  out:()=>fb.au.signOut(fb.auth),
   expJ:()=>dl_('statik-'+iso(new Date())+'.json',JSON.stringify(S,null,2),'application/json'),
   expC:()=>{const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
     const H=['Date','Heure','Contenu','Durée (min)','Total des vues','Diamants','Donateurs','Nouveaux followers','Total d\'abonnés','Commentaires',"J'aime",'Partages','Spectateurs uniques','Spectateurs actifs','Durée de visionnage moyenne (s)','Pic de spectateurs','Moyenne de spectateurs','Note'];
@@ -482,7 +546,7 @@ main.onclick=e=>{
   else if(d.id)return openF(S.lives.find(l=>l.id==d.id));else return acts[d.act]();
   render();
 };
-main.onkeydown=e=>{if(e.key=='Enter'&&e.target.dataset.id)openF(S.lives.find(l=>l.id==e.target.dataset.id))};
+main.onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='nm'){e.preventDefault();acts.name();return}if(e.key=='Enter'&&e.target.dataset.id)openF(S.lives.find(l=>l.id==e.target.dataset.id))};
 const LIM={t:[1,1e9],s:[0,1e9],wk:[1,7]};
 main.onchange=e=>{const g=e.target.dataset.g;if(!g)return;const v=e.target.value;
   if(g=='steps')S.goal.steps=[...new Set(String(v).split(/[,;\/]+/).map(x=>{x=x.trim();const n=+x.replace(/\D/g,'');return/k$/i.test(x)?n*1000:n}).filter(n=>n>0))].sort((a,b)=>a-b);
@@ -494,16 +558,23 @@ addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k'){e.preventDefault();$('#q').focus();return}
   if(e.key=='n'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!$('#dlg').open&&!$('#app').hidden&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();openF()}
 });
-$('#af').onsubmit=e=>{e.preventDefault();go(false)};$('#reg').onclick=()=>go(true);
+$('#af').onsubmit=e=>{e.preventDefault();go()};
+$('#am').onclick=e=>{const b=e.target.closest('[data-am]');if(b)setAm(b.dataset.am)};
+$('#afg').onclick=forgot;
 $('#out').onclick=()=>fb.au.signOut(fb.auth);
 
 /* Démarrage */
+const FBOK=!!(CFG.firebase&&CFG.firebase.apiKey);
 (async()=>{
-  if(CFG.firebase){try{fb=await initFb()}catch(e){fb=null}}
+  if(FBOK){try{fb=await initFb()}catch(e){fb=null}}
+  if(FBOK&&!fb){showAuth();err('Impossible de joindre Firebase. Vérifie ta connexion internet, puis recharge la page.');$('#asub').disabled=true;return}
   if(fb){fb.au.onAuthStateChanged(fb.auth,async u=>{
-    if(!u){uid_=null;synced=false;S=blank();$('#app').hidden=true;$('#auth').hidden=false;return}
-    uid_=u.uid;who=(u.email||'').split('@')[0];synced=false;S=blank();
-    try{const d=await fb.fs.getDoc(fb.fs.doc(fb.db,'users',uid_));if(d.exists())merge(d.data());synced=true}catch(e){}
+    if(!u){uid_=null;email_='';synced=false;S=blank();ui.v='dash';showAuth();return}
+    uid_=u.uid;email_=u.email||'';synced=false;S=blank();ui.v='dash';let fresh=false;
+    try{const d=await fb.fs.getDoc(fb.fs.doc(fb.db,'users',uid_));if(d.exists())merge(d.data());else fresh=true;synced=true}catch(e){}
+    if(!S.name)S.name=cleanName(pendingName||u.displayName||cap(email_.split('@')[0]));
+    pendingName='';
+    if(fresh&&synced){importLocal();await save()}
     start();if(!synced)toast('Je n’arrive pas à charger tes données : tu ne peux pas modifier pour l’instant.');
   })}
   else{try{merge(JSON.parse(localStorage.getItem('statik-v3')||localStorage.getItem('statik-v2')))}catch(e){}start()}
