@@ -8,9 +8,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2325f4ee' stroke-width='4'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b0e13;--panel:#10141b;--hi:#171c25;--line:#1c232d;--tx:#f3f4f6;--mu:#8a93a2;--ac:#25f4ee;--pk:#fe2c55;--cream:#f1ede4;--g:#34d399;--r:#f87171;--f:Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{color-scheme:dark;--bg:#0b0e13;--panel:#10141b;--hi:#171c25;--line:#1c232d;--tx:#f3f4f6;--mu:#9aa3b2;--ac:#25f4ee;--pk:#fe2c55;--cream:#f1ede4;--g:#34d399;--r:#f87171;--f:Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 var(--f);font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 var(--f);font-variant-numeric:tabular-nums}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 [hidden]{display:none!important}
@@ -22,67 +22,78 @@ aside{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padd
 .srch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--tx)}
 kbd{font:11px var(--f);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 nav{display:grid;gap:2px}
-nav button{display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;border:0;background:none;border-radius:10px;color:var(--mu);font-weight:500;text-align:left}
+nav button{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border:0;background:none;border-radius:10px;color:var(--mu);font-weight:500;text-align:left}
 nav button[aria-current]{background:var(--hi);color:var(--tx);font-weight:600}
 nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .foot{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:8px;color:var(--mu);font-size:12px}
 .foot b{color:var(--tx)}.foot button{background:none;border:0;padding:0;color:var(--mu);text-align:left;text-decoration:underline}
 main{padding:36px 48px 80px;max-width:1240px;width:100%;margin:0 auto}
 .cap,.mu{color:var(--mu)}
-.note{color:var(--mu);font-size:12px;margin:10px 0 0}.note b{color:var(--tx)}
-h1{font:700 44px/1.08 var(--f);letter-spacing:-.03em;margin:6px 0 0}h1 span{color:#6b7482}
-h2{font:600 20px var(--f);letter-spacing:-.01em;margin:0 0 14px}h2 small{color:var(--mu);font:400 13px var(--f);margin-left:8px}
+.note{color:var(--mu);font-size:13px;margin:10px 0 0}.note b{color:var(--tx)}
+.say{font-size:17px;line-height:1.5;margin:0 0 12px}.say b{color:var(--ac)}
+h1{font:700 44px/1.08 var(--f);letter-spacing:-.03em;margin:6px 0 0}h1 span{color:#8892a2}
+h2{font:600 21px var(--f);letter-spacing:-.01em;margin:0 0 14px}h2 small{color:var(--mu);font:400 14px var(--f);margin-left:8px}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.btn{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:none;font-weight:600}
+.btn{height:42px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:none;font-weight:600}
 .btn.p{background:var(--cream);color:#14171c;border-color:var(--cream)}.btn.d{color:var(--r)}
-.ctl{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 0}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 0;align-items:center}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex-wrap:wrap}
-.seg button{border:0;background:none;padding:7px 14px;color:var(--mu);font-weight:500}
+.seg button{border:0;background:none;padding:8px 14px;color:var(--mu);font-weight:500}
 .seg button[aria-pressed=true]{background:var(--hi);color:var(--tx)}
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:1px solid var(--line);margin-top:20px}
-.kpis.k4{grid-template-columns:repeat(4,1fr)}
-.kpis>div{padding:16px 12px 16px 0;display:grid;gap:2px;border-top:1px solid var(--line);align-content:start}
-.kpis b{font:600 26px var(--f);letter-spacing:-.02em}
-.kpis .mu{font-size:12px;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}.cards.c3{grid-template-columns:repeat(3,1fr);margin-top:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:4px;align-content:start}
+.card .em{font-size:24px;line-height:1}.card .t{font-weight:600}
+.card b{font:700 34px/1.15 var(--f);letter-spacing:-.02em}
+.card p{margin:0;color:var(--mu);font-size:13px}
+.card small{font-size:13px;margin-top:4px}
 small.up{color:var(--g)}small.dn{color:var(--r)}
+.all{display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px;margin-top:6px}
+.all>div{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:2px;align-content:start}
+.all b{font:600 24px var(--f)}.all .t{font-weight:600;font-size:14px}.all p{margin:0;color:var(--mu);font-size:13px}.all small{font-size:12px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;margin-top:8px}
 section{padding:26px 0;border-top:1px solid var(--line)}.cols>div>section:first-child{border-top:0}
 svg.ch{width:100%;height:auto;display:block}svg.ch text{fill:var(--mu);font:11px var(--f)}
-.leg{display:flex;gap:16px;color:var(--mu);font-size:12px;margin:14px 0 6px}
-.heat{display:grid;grid-template-columns:44px repeat(4,1fr);gap:4px;align-items:center;font-size:12px;color:var(--mu)}
+.leg{display:flex;gap:16px;color:var(--mu);font-size:13px;margin:14px 0 6px;flex-wrap:wrap}
+.heat{display:grid;grid-template-columns:44px repeat(4,1fr);gap:4px;align-items:center;font-size:13px;color:var(--mu)}
 .heat span{height:30px;border-radius:6px;display:grid;place-items:center;color:var(--tx);background:var(--hi)}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;flex:none}
-ul.l{list-style:none;margin:0;padding:0}ul.l li{padding:8px 0;display:flex;gap:4px;align-items:baseline}
+ul.l{list-style:none;margin:0;padding:0}ul.l li{padding:9px 0;display:flex;gap:10px;align-items:baseline}
+ul.l .em{flex:none;width:24px;text-align:center}
 .row{display:grid;grid-template-columns:1fr auto auto;gap:18px;width:100%;align-items:center;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
 .row.t2{grid-template-columns:1fr auto}
-.row small{display:block;color:var(--mu);font-size:12px}.row .m{text-align:right}
+.row small{display:block;color:var(--mu);font-size:13px}.row .m{text-align:right}
 .big{font:600 36px var(--f);letter-spacing:-.02em}.big span{font:500 18px var(--f);color:var(--mu)}
 .star{color:#fbbf24;cursor:help}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
 th{color:var(--mu);font-weight:500;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 th[data-sort]{cursor:pointer}
 td{padding:12px 8px;border-bottom:1px solid var(--line);white-space:nowrap}tr.r{cursor:pointer}tr.r:hover{background:#0f131a}
-.bar{height:6px;border-radius:3px;background:var(--hi);min-width:80px}.bar i{display:block;height:100%;border-radius:3px;background:var(--ac)}
-.calwrap{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px 0}
+.bar{height:8px;border-radius:4px;background:var(--hi);min-width:80px}.bar i{display:block;height:100%;border-radius:4px;background:var(--ac)}
+.br{display:grid;grid-template-columns:minmax(130px,250px) 1fr 130px;gap:14px;align-items:center;padding:9px 0}
+.br .bv{text-align:right;font-weight:600}
+.calwrap{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 8px 0;margin-top:18px}
 .calw{display:grid;grid-template-rows:repeat(7,16px);gap:4px;margin-top:20px;font-size:11px;color:var(--mu);line-height:16px}
 .calm{display:grid;grid-auto-flow:column;grid-auto-columns:16px;gap:4px;height:16px;margin-bottom:4px;font-size:11px;color:var(--mu);white-space:nowrap}
 .cal{display:grid;grid-template-rows:repeat(7,16px);grid-auto-flow:column;grid-auto-columns:16px;gap:4px}
 .cd{border-radius:4px;background:var(--hi)}.cd.f{background:none;border:1px dashed var(--line)}.cd.t{outline:1.5px solid var(--mu);outline-offset:1px}
-.set{display:grid;gap:10px;max-width:560px}.set label{display:flex;justify-content:space-between;align-items:center;gap:12px}
-input,select{background:var(--bg);border:1px solid var(--line);border-radius:8px;height:38px;padding:0 10px;min-width:0}
+.set{display:grid;gap:12px;max-width:600px}.set label{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.set label small{display:block;color:var(--mu);font-size:12px}
+input,select{background:var(--bg);border:1px solid var(--line);border-radius:8px;height:40px;padding:0 10px;min-width:0}
 .set input{width:150px;flex:none}.set input[type=text]{width:220px}
-dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:0;width:min(600px,94vw);max-height:92vh;overflow:auto}dialog::backdrop{background:#000a}
-form.f{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:12px}form.f label{display:grid;gap:4px;color:var(--mu);font-size:12px}form.f .w{grid-column:1/-1}
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:0;width:min(640px,94vw);max-height:92vh;overflow:auto}dialog::backdrop{background:#000a}
+form.f{padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}form.f label{display:grid;gap:5px;color:var(--tx);font-size:13px;font-weight:500;align-content:start}form.f .w{grid-column:1/-1}
+form.f label small{display:block;color:var(--mu);font-size:12px;font-weight:400}
 form.f h2{margin:0}
 .err{color:var(--r);min-height:1.4em;grid-column:1/-1;margin:0}.acts{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
 #auth{min-height:100vh;display:grid;place-items:center}#auth form{width:min(340px,90vw);display:grid;gap:12px}
-.empty{padding:40px 0;color:var(--mu)}
+.empty{padding:40px 0;color:var(--mu);font-size:16px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--hi);border:1px solid var(--line);border-radius:10px;padding:10px 16px;display:flex;gap:16px;align-items:center;z-index:20;box-shadow:0 8px 24px #0008;max-width:92vw}
 #toast button{background:none;border:0;padding:0;color:var(--ac);font-weight:600}
-@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1100px){.cards,.all{grid-template-columns:repeat(2,1fr)}.cards.c3{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1000px){.cols{grid-template-columns:1fr;gap:0}}
 @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;inset:auto 0 0 0;height:auto;flex-direction:row;padding:6px;z-index:9;background:var(--bg);border:0;border-top:1px solid var(--line)}.srch,.logo,.foot{display:none}nav{display:flex;flex:1}nav button{flex:1;flex-direction:column;gap:2px;font-size:11px;height:52px;padding:0;justify-content:center;align-items:center}main{padding:24px 18px 100px}h1{font-size:32px}#toast{bottom:76px}}
-@media(max-width:560px){form.f{grid-template-columns:1fr}.kpis,.kpis.k4{grid-template-columns:repeat(2,1fr)}.set label{flex-wrap:wrap}}
+@media(max-width:640px){form.f{grid-template-columns:1fr}.cards.c3{grid-template-columns:1fr}.set label{flex-wrap:wrap}.br{grid-template-columns:90px 1fr 90px;gap:10px}}
+@media(max-width:420px){.cards,.all{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -97,13 +108,13 @@ form.f h2{margin:0}
 <div class="app" id="app" hidden>
  <aside>
   <div class="logo"><i></i>Statik</div>
-  <label class="srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Rechercher" aria-label="Rechercher un live"><kbd>Ctrl K</kbd></label>
+  <label class="srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Chercher" aria-label="Chercher un live"><kbd>Ctrl K</kbd></label>
   <nav id="nav">
-   <button data-v="dash"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>Dashboard</button>
+   <button data-v="dash"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>Accueil</button>
    <button data-v="pro"><svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8M15 8h5v5"/></svg>Progression</button>
-   <button data-v="lives"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Lives</button>
-   <button data-v="ana"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Analyses</button>
-   <button data-v="data"><svg viewBox="0 0 24 24"><path d="M4 7c0-2 16-2 16 0s-16 2-16 0v10c0 2 16 2 16 0V7M4 12c0 2 16 2 16 0"/></svg>Données</button>
+   <button data-v="lives"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Mes lives</button>
+   <button data-v="ana"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Conseils</button>
+   <button data-v="data"><svg viewBox="0 0 24 24"><path d="M4 7c0-2 16-2 16 0s-16 2-16 0v10c0 2 16 2 16 0V7M4 12c0 2 16 2 16 0"/></svg>Réglages</button>
   </nav>
   <div class="foot"><span><b id="who"></b></span><span id="mode"></span><button id="out" hidden>Se déconnecter</button></div>
  </aside>
@@ -111,25 +122,26 @@ form.f h2{margin:0}
 </div>
 <dialog id="dlg"><form class="f" id="f">
  <h2 class="w" id="dt">Nouveau live</h2>
- <label class="w">Titre ou contenu<input name="g" maxlength="60" required></label>
- <label>Date<input name="date" type="date" required></label>
- <label>Heure de début<input name="time" type="time" required></label>
- <label>Durée du live (min)<input name="d" inputmode="numeric" placeholder="90"></label>
- <label>Total des vues<input name="v" inputmode="numeric" placeholder="0"></label>
- <label>Diamants<input name="di" inputmode="numeric" placeholder="0"></label>
- <label>Donateur(trice)s<input name="dn" inputmode="numeric" placeholder="0"></label>
- <label>Nouveaux(elles) followers<input name="fo" inputmode="numeric" placeholder="0"></label>
- <label>Total d’abonnés après le live (facultatif)<input name="ta" inputmode="numeric" placeholder="ex. 958"></label>
- <label>Commentaires<input name="c" inputmode="numeric" placeholder="0"></label>
- <label>J’aime<input name="l" inputmode="numeric" placeholder="0"></label>
- <label>Partages<input name="sh" inputmode="numeric" placeholder="0"></label>
- <label>Spectateur(trice)s uniques<input name="u" inputmode="numeric" placeholder="0"></label>
- <label>Spectateur(trice)s actif(ve)s<input name="ac" inputmode="numeric" placeholder="0"></label>
- <label>Durée de visionnage moyenne<input name="w" placeholder="1 m 26 s"></label>
- <label>Plus grand nombre de spectateurs<input name="k" inputmode="numeric" placeholder="0"></label>
- <label>Moyenne de spectateurs<input name="a" inputmode="numeric" placeholder="0"></label>
- <label class="w">Note<input name="note" maxlength="120"></label>
- <p class="note w" style="margin:0">Copie les chiffres tels que TikTok les affiche : « 10,109 » et « 1 m 26 s » sont acceptés. Le total d’abonnés rend la courbe et la prévision plus justes, car il tient compte des désabonnements.</p>
+ <p class="note w" style="margin:0">Après ton live, ouvre TikTok Studio, puis « Indicateurs clés ». Recopie les chiffres ici. Si tu n’as pas un chiffre, laisse la case vide.</p>
+ <label class="w"><span>Titre du live<small>Par exemple : Beatmaking, Valorant ou Discussion.</small></span><input name="g" maxlength="60" required></label>
+ <label><span>Date</span><input name="date" type="date" required></label>
+ <label><span>Heure de début</span><input name="time" type="time" required></label>
+ <label><span>Durée du live (en minutes)<small>Combien de temps tu as fait ton live.</small></span><input name="d" inputmode="numeric" placeholder="90"></label>
+ <label><span>Total des vues<small>Combien de fois ton live a été regardé.</small></span><input name="v" inputmode="numeric" placeholder="0"></label>
+ <label><span>Diamants<small>Les cadeaux que tu as reçus.</small></span><input name="di" inputmode="numeric" placeholder="0"></label>
+ <label><span>Donateur(trice)s<small>Les personnes qui t’ont fait un cadeau.</small></span><input name="dn" inputmode="numeric" placeholder="0"></label>
+ <label><span>Nouveaux(elles) followers<small>Les personnes qui se sont abonnées pendant le live.</small></span><input name="fo" inputmode="numeric" placeholder="0"></label>
+ <label><span>Ton total d’abonnés après le live (facultatif)<small>Regarde ton profil : combien d’abonnés tu as maintenant ?</small></span><input name="ta" inputmode="numeric" placeholder="ex. 958"></label>
+ <label><span>Commentaires<small>Les messages écrits dans le chat.</small></span><input name="c" inputmode="numeric" placeholder="0"></label>
+ <label><span>J’aime<small>Les cœurs envoyés pendant le live.</small></span><input name="l" inputmode="numeric" placeholder="0"></label>
+ <label><span>Partages<small>Combien de fois ton live a été partagé.</small></span><input name="sh" inputmode="numeric" placeholder="0"></label>
+ <label><span>Spectateur(trice)s uniques<small>Les personnes différentes venues voir ton live.</small></span><input name="u" inputmode="numeric" placeholder="0"></label>
+ <label><span>Spectateur(trice)s actif(ve)s<small>Celles qui ont écrit, envoyé un cœur ou un cadeau.</small></span><input name="ac" inputmode="numeric" placeholder="0"></label>
+ <label><span>Durée de visionnage moyenne<small>Le temps que chaque personne reste. Exemple : 1 m 26 s.</small></span><input name="w" placeholder="1 m 26 s"></label>
+ <label><span>Plus grand nombre de spectateurs<small>Le plus de monde en même temps.</small></span><input name="k" inputmode="numeric" placeholder="0"></label>
+ <label><span>Moyenne de spectateurs<small>Le nombre moyen de personnes en même temps.</small></span><input name="a" inputmode="numeric" placeholder="0"></label>
+ <label class="w"><span>Note (facultatif)<small>Ce que tu as essayé pendant ce live, ou ce dont tu veux te souvenir.</small></span><input name="note" maxlength="120"></label>
+ <p class="note w" style="margin:0">Tu peux recopier les chiffres comme TikTok les écrit : « 10,109 » et « 1 m 26 s » marchent.</p>
  <p class="err" id="fe" role="alert"></p>
  <div class="acts"><button type="button" class="btn d" id="del" hidden>Supprimer</button><button type="button" class="btn" id="cancel">Annuler</button><button class="btn p">Enregistrer</button></div>
 </form></dialog>
@@ -138,7 +150,9 @@ form.f h2{margin:0}
 <script type="module">
 // Colle ici la config Firebase (projet statik-76759) pour activer comptes + Firestore. Sinon : mode local.
 const CFG={name:'Nathan',firebase:null};
-const SL=['Matin','Après-midi','Soirée','Nuit'],DJ=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],DJF=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+const SL=['Matin','Après-midi','Soirée','Nuit'],SLH=['Matin (5 h – 12 h)','Après-midi (12 h – 18 h)','Soirée (18 h – 23 h)','Nuit (23 h – 5 h)'],SLA=['le matin','l’après-midi','la soirée','la nuit'];
+const DJ=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],DJF=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'],DJC=DJF.map(x=>x[0].toUpperCase()+x.slice(1));
+const PL={7:'les 7 derniers jours',30:'les 30 derniers jours',90:'les 90 derniers jours',0:'depuis le début'};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const nf=n=>(Math.round(n*10)/10).toLocaleString('fr-FR');
 const ts=l=>new Date(l.date+'T'+l.time).getTime(),fd=d=>d.split('-').reverse().join('/'),uid=()=>Math.random().toString(36).slice(2,9);
@@ -152,11 +166,11 @@ const sum=(L,k)=>L.reduce((a,l)=>a+l[k],0),num=x=>Math.max(0,Math.round(+x||0));
 const D=864e5,dn=d=>{const[y,m,x]=d.split('-').map(Number);return Math.round(Date.UTC(y,m-1,x)/D)},tdn=()=>dn(iso(new Date()));
 const fdate=n=>{const d=new Date(n*D);return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',...(d.getUTCFullYear()!=new Date().getFullYear()?{year:'numeric'}:{}),timeZone:'UTC'})};
 const med=a=>{const s=a.slice().sort((x,y)=>x-y),n=s.length;return n?n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2:0};
-const plur=(n,w)=>n+' '+w+(n>1?'s':'');
+const plur=(n,w)=>n+' '+w+(n>1?'s':''),pl=(x,w)=>w+(x>=2?'s':''),pp=x=>nf(x)+' '+pl(x,'personne');
 const blank=()=>({lives:[],goal:{t:10000,s:0,steps:[1000,1500,2000,3000,5000],wk:7}});
-let S=blank(),ui={v:'dash',per:30,m:'spect',sort:['date',-1],q:''},fb=null,uid_=null,ed=null,who=CFG.name,synced=false,TR=[],CUM=new Map(),RB=new Map();
+let S=blank(),ui={v:'dash',per:30,m:'spect',sort:['date',-1],q:'',all:false,det:false},fb=null,uid_=null,ed=null,who=CFG.name,synced=false,TR=[],CUM=new Map(),RB=new Map();
 
-/* Toast */
+/* Message qui s'affiche quelques secondes */
 let tt;
 function toast(m,undo){const t=$('#toast');t.textContent='';const s=document.createElement('span');s.textContent=m;t.append(s);
   if(undo){const b=document.createElement('button');b.textContent='Annuler';b.onclick=()=>{t.hidden=true;undo()};t.append(b)}
@@ -180,9 +194,9 @@ const merge=d=>{
 /* Stockage : local ou Firebase */
 async function save(){
   if(fb&&uid_){
-    if(!synced){toast('Synchronisation indisponible : modification non enregistrée.');return}
-    try{await fb.fs.setDoc(fb.fs.doc(fb.db,'users',uid_),S)}catch(e){toast('Échec de la sauvegarde en ligne.')}
-  }else try{localStorage.setItem('statik-v3',JSON.stringify(S))}catch(e){toast('Sauvegarde locale impossible (stockage plein ou bloqué).')}
+    if(!synced){toast('Synchronisation indisponible : ta modification n’est pas enregistrée.');return}
+    try{await fb.fs.setDoc(fb.fs.doc(fb.db,'users',uid_),S)}catch(e){toast('Impossible d’enregistrer en ligne.')}
+  }else try{localStorage.setItem('statik-v3',JSON.stringify(S))}catch(e){toast('Impossible d’enregistrer dans ce navigateur (stockage plein ou bloqué).')}
 }
 async function initFb(){
   const B='https://www.gstatic.com/firebasejs/10.14.1/',[a,au,fs]=await Promise.all(['app','auth','firestore'].map(m=>import(B+'firebase-'+m+'.js')));
@@ -191,26 +205,27 @@ async function initFb(){
 async function go(reg){
   const u=$('#au').value.trim().toLowerCase().replace(/[^a-z0-9._-]/g,''),fn=reg?fb.au.createUserWithEmailAndPassword:fb.au.signInWithEmailAndPassword;
   try{if(u.length<3)throw 0;await fn(fb.auth,u+'@statik.app',$('#ap').value)}
-  catch(x){$('#ae').textContent=x===0?'Identifiant : 3 caractères minimum.':'Connexion impossible. Vérifie l’identifiant et le mot de passe (6 caractères minimum).'}
+  catch(x){$('#ae').textContent=x===0?'Ton identifiant doit avoir au moins 3 caractères.':'Connexion impossible. Vérifie ton identifiant et ton mot de passe (6 caractères au minimum).'}
 }
 function start(){$('#auth').hidden=true;$('#app').hidden=false;$('#who').textContent=who;
-  $('#mode').textContent=fb?(synced?'Synchronisé avec Firestore':'Hors ligne : modifications désactivées'):'Mode local : données dans ce navigateur';$('#out').hidden=!fb;render()}
+  $('#mode').textContent=fb?(synced?'Données enregistrées en ligne':'Hors ligne : tu ne peux pas modifier'):'Tes données restent dans ce navigateur';$('#out').hidden=!fb;render()}
 
 /* Calculs */
 const st=L=>{const n=L.length,T=sum(L,'d'),V=sum(L,'v');return{n,h:T/60,v:V,di:sum(L,'di'),dn:sum(L,'dn'),fo:sum(L,'fo'),c:sum(L,'c'),l:sum(L,'l'),sh:sum(L,'sh'),u:sum(L,'u'),ac:sum(L,'ac'),
   w:V?L.reduce((a,x)=>a+x.w*x.v,0)/V:(n?sum(L,'w')/n:0),k:Math.max(0,...L.map(x=>x.k)),a:T?L.reduce((a,x)=>a+x.a*x.d,0)/T:(n?sum(L,'a')/n:0)}};
 const sel=off=>{const d=ui.per,now=Date.now();return S.lives.filter(l=>{if(!d)return !off;const t=ts(l);return off?t<=now-d*D&&t>now-2*d*D:t>now-d*D})};
-const dlt=(a,b,t)=>b?`<small class="${a>=b?'up':'dn'}">${a>=b?'+':'−'}${Math.abs(Math.round((a-b)/b*100))} %${t?' '+t:''}</small>`:'<small class="mu">&nbsp;</small>';
-const delta=(a,b)=>ui.per?dlt(a,b,'vs préc.'):'<small class="mu">&nbsp;</small>';
+const cmp=(a,b)=>ui.per&&b?(a>b?'<small class="up">▲ mieux qu’avant</small>':a<b?'<small class="dn">▼ moins bien qu’avant</small>':'<small class="mu">= pareil qu’avant</small>'):'';
+const cmpS=(a,b)=>ui.per&&b?(a>b?'<small class="up">▲ en hausse</small>':a<b?'<small class="dn">▼ en baisse</small>':'<small class="mu">= pareil</small>'):'';
+const verdict=(a,b)=>{if(!b)return'<small class="mu">—</small>';const r=(a-b)/b;return r>.03?'<small class="up">▲ mieux qu’avant</small>':r<-.03?'<small class="dn">▼ moins bien qu’avant</small>':'<small class="mu">= pareil qu’avant</small>'};
 function grp(L,kf){const m={};L.forEach(l=>(m[kf(l)]=m[kf(l)]||[]).push(l));
   return Object.entries(m).map(([k,v])=>{const s=st(v),h=s.h||1;return{k,n:v.length,avg:s.a,vph:s.v/h,fph:s.fo/h,dph:s.di/h,w:s.w,conv:s.u?s.fo/s.u*100:0}}).sort((a,b)=>b.avg-a.avg)}
 
-/* Progression : total d'abonnés, paliers, prévision */
+/* Progression : total d'abonnés, étapes, prévision */
 function track(){let c=S.goal.s;CUM=new Map();return S.lives.slice().sort((a,b)=>ts(a)-ts(b)).map(l=>{c=l.ta>0?l.ta:c+l.fo;CUM.set(l.id,c);return{l,c,d:dn(l.date)}})}
 const cur=()=>TR.length?TR[TR.length-1].c:S.goal.s;
 const stepsAll=()=>{const t=S.goal.t;return[...new Set([...S.goal.steps.filter(x=>x<t),t])].sort((a,b)=>a-b)};
 const nextStep=()=>stepsAll().find(p=>p>cur());
-function rhythm(){ /* fenêtre : 14 derniers jours complets, au moins 3 lives sur 3 jours */
+function rhythm(){ /* 14 derniers jours complets, au moins 3 lives sur 3 jours */
   if(TR.length<3)return null;
   const td=tdn(),end=TR.some(x=>x.d==td)?td:td-1,start=Math.max(TR[0].d,end-13),W=end-start+1;
   if(W<3)return null;
@@ -218,10 +233,10 @@ function rhythm(){ /* fenêtre : 14 derniers jours complets, au moins 3 lives su
   const w=TR.filter(x=>x.d>=start&&x.d<=end),da=new Set(w.map(x=>x.d)).size;
   return{W,n:w.length,gain:b-a,perDay:(b-a)/W,perLive:w.length?(b-a)/w.length:0,perWeek:da/W*7};
 }
-function etaTxt(t,R,daily){
-  const c=cur();if(c>=t)return'atteint';if(!R)return'prévision après 3 lives sur 3 jours';
-  const v=daily?R.perLive:R.perDay;if(!(v>0))return daily?'—':'aucun gain récent';
-  const d=Math.ceil((t-c)/v);return d>1095?'dans plus de 3 ans':`vers le ${fdate(tdn()+d)} (${d} j)`;
+function etaTxt(t,R){
+  const c=cur();if(c>=t)return'atteint';if(!R)return'je pourrai calculer après 3 lives';
+  if(!(R.perDay>0))return'pas encore calculable';
+  const d=Math.ceil((t-c)/R.perDay);return d>1095?'dans plus de 3 ans':`vers le ${fdate(tdn()+d)}, dans ${plur(d,'jour')}`;
 }
 function reg(){
   const days=new Set(S.lives.map(l=>dn(l.date))),td=tdn();
@@ -230,7 +245,7 @@ function reg(){
   const ws=td-wd(iso(new Date())),wl=new Set([...days].filter(d=>d>=ws&&d<=ws+6));
   return{cs,best,today:days.has(td),act30:[...days].filter(d=>d>td-30&&d<=td).length,wkDays:wl.size};
 }
-const RDEF=[['Pic de spectateurs','k',nf],['Moyenne de spectateurs','a',nf],['Total des vues','v',nf],['Nouveaux followers','fo',n=>'+'+nf(n)],['Diamants','di',n=>'💎 '+nf(n)],['J’aime','l',nf],['Visionnage moyen','w',fw],['Live le plus long','d',dur]];
+const RDEF=[['Le plus de monde en même temps','k',nf],['Le plus de monde en moyenne','a',nf],['Le live le plus regardé (vues)','v',nf],['Le plus de nouveaux followers','fo',n=>'+'+nf(n)],['Le plus de diamants','di',n=>'💎 '+nf(n)],['Le plus de J’aime','l',nf],['Les gens sont restés le plus longtemps','w',fw],['Ton plus long live','d',dur]];
 function recs(){const L=S.lives.slice().sort((a,b)=>ts(a)-ts(b));return RDEF.map(([t,k,f])=>{let b=null;L.forEach(l=>{if(l[k]>0&&(!b||l[k]>b[k]))b=l});return b?{t,k,f,b}:null}).filter(Boolean)}
 function recBadges(){const m=new Map();if(S.lives.length<5)return m;recs().forEach(x=>{if(!m.has(x.b.id))m.set(x.b.id,[]);m.get(x.b.id).push(x.t)});return m}
 const star=l=>RB.has(l.id)?` <span class="star" title="Record : ${esc(RB.get(l.id).join(', '))}">★</span>`:'';
@@ -238,144 +253,166 @@ function trend(){
   const L=S.lives.slice().sort((a,b)=>ts(b)-ts(a)),A=L.slice(0,7),B=L.slice(7,14);
   if(A.length<3||B.length<3)return null;
   const m=(X,k)=>sum(X,k)/X.length;
-  return[['Spectateurs moy.','a',nf],['Vues','v',nf],['Followers','fo',nf],['Diamants','di',nf],['Visionnage moy.','w',fw]].map(([t,k,f])=>({t,f,a:m(A,k),b:m(B,k)}));
+  return[['Personnes qui regardent','a',nf],['Vues','v',nf],['Nouveaux followers','fo',nf],['Diamants','di',nf],['Temps passé par personne','w',fw]].map(([t,k,f])=>({t,f,a:m(A,k),b:m(B,k)}));
 }
-const ret=l=>l.w>0&&l.d>0?Math.min(1,l.w/(l.d*60))*100:null;
 function tips(L){
   if(L.length<6)return null;
-  const o=[],li=(c,h)=>o.push(`<li><i class="dot" style="background:${c}"></i><span>${h}</span></li>`),m=st(L).a;
-  const B=[['moins de 45 min',0,45],['45 à 90 min',45,90],['90 min à 2 h',90,120],['plus de 2 h',120,1e9]].map(([t,a,b])=>{const X=L.filter(l=>l.d>=a&&l.d<b),h=sum(X,'d')/60;return{t,n:X.length,f:h?sum(X,'fo')/h:0}}).filter(x=>x.n>=2).sort((x,y)=>y.f-x.f);
-  if(B.length>=2&&B[0].f>0&&B[0].f>B[B.length-1].f*1.15)li('var(--g)',`Durée : les lives de <b>${B[0].t}</b> te font gagner le plus de followers (${nf(B[0].f)}/h, contre ${nf(B[B.length-1].f)}/h pour ceux de ${B[B.length-1].t}).`);
+  const o=[],li=(e,h)=>o.push(`<li><span class="em">${e}</span><span>${h}</span></li>`),m=st(L).a;
+  const B=[['moins de 45 minutes',0,45],['45 à 90 minutes',45,90],['90 minutes à 2 heures',90,120],['plus de 2 heures',120,1e9]].map(([t,a,b])=>{const X=L.filter(l=>l.d>=a&&l.d<b),h=sum(X,'d')/60;return{t,n:X.length,f:h?sum(X,'fo')/h:0}}).filter(x=>x.n>=2).sort((x,y)=>y.f-x.f);
+  if(B.length>=2&&B[0].f>0&&B[0].f>B[B.length-1].f*1.15)li('⏱️',`Fais plutôt des lives de <b>${B[0].t}</b> : tu gagnes environ <b>${nf(B[0].f)} ${pl(B[0].f,'follower')} par heure</b>, contre ${nf(B[B.length-1].f)} avec les lives de ${B[B.length-1].t}.`);
   const H=Object.values(L.reduce((M,l)=>{const h=Math.floor(+l.time.slice(0,2)/2)*2;(M[h]=M[h]||{h,X:[]}).X.push(l);return M},{})).filter(x=>x.X.length>=2).map(x=>({...x,a:st(x.X).a})).sort((x,y)=>y.a-x.a);
-  if(H.length>=2&&m>0&&H[0].a>m*1.15)li('var(--ac)',`Horaire : tes lives lancés entre <b>${H[0].h} h et ${H[0].h+2} h</b> attirent ${Math.round((H[0].a/m-1)*100)} % de spectateurs en plus que ta moyenne (${nf(H[0].a)} contre ${nf(m)}).`);
+  if(H.length>=2&&m>0&&H[0].a>m*1.15)li('🕗',`Lance ton live entre <b>${H[0].h} h et ${H[0].h+2} h</b> : il y a plus de monde (<b>${pp(H[0].a)}</b> en moyenne, contre ${nf(m)} d’habitude).`);
   const J=grp(L,l=>wd(l.date)).filter(x=>x.n>=2);
-  if(J.length>=2&&m>0&&J[0].avg>m*1.15)li('var(--ac)',`Jour : le <b>${DJF[+J[0].k]}</b> est ton meilleur jour (${nf(J[0].avg)} spectateurs en moyenne, contre ${nf(m)} sur l’ensemble).`);
+  if(J.length>=2&&m>0&&J[0].avg>m*1.15)li('📅',`Le <b>${DJF[+J[0].k]}</b> est ton meilleur jour : <b>${pp(J[0].avg)}</b> regardent en moyenne, contre ${nf(m)} d’habitude.`);
   const U=sum(L,'u'),F=sum(L,'fo');
-  if(U>0&&F>0)li('var(--g)',`Conversion : il te faut en moyenne <b>${nf(U/F)} spectateurs uniques</b> pour gagner 1 follower.`);
-  const Rt=L.filter(l=>ret(l)!=null).sort((a,b)=>ts(b)-ts(a)),rm=X=>X.reduce((s,l)=>s+ret(l),0)/X.length;
-  if(Rt.length){const r2=Rt.slice(5);li('var(--pk)',`Rétention : un spectateur reste en moyenne <b>${nf(rm(Rt))} %</b> de la durée du live${r2.length>=3?` (${nf(rm(Rt.slice(0,5)))} % sur tes 5 derniers lives, ${nf(rm(r2))} % avant)`:''}.`)}
+  if(U>0&&F>0)li('🎯',`Pour gagner 1 follower, il faut qu’environ <b>${nf(U/F)} personnes différentes</b> viennent voir un live.`);
+  const Rt=L.filter(l=>l.w>0).sort((a,b)=>ts(b)-ts(a)),rm=X=>sum(X,'w')/X.length;
+  if(Rt.length){const r2=Rt.slice(5);li('⏳',`Chaque personne reste en moyenne <b>${fw(rm(Rt))}</b>${r2.length>=3?` (sur tes 5 derniers lives : ${fw(rm(Rt.slice(0,5)))} ; avant : ${fw(rm(r2))})`:''}. Pour qu’elles restent plus longtemps, pose des questions et réponds dans le chat.`)}
   const En=L.filter(l=>l.ac>0).sort((a,b)=>ts(b)-ts(a)),eg=X=>sum(X,'c')/sum(X,'ac');
-  if(En.length>=8)li('var(--ac)',`Engagement : <b>${nf(eg(En.slice(0,5)))} commentaires</b> par spectateur actif sur tes 5 derniers lives, contre ${nf(eg(En.slice(5)))} avant.`);
+  if(En.length>=8){const e1=eg(En.slice(0,5)),e2=eg(En.slice(5));li('💬',`Les personnes actives écrivent environ <b>${nf(e1)} messages</b> chacune sur tes 5 derniers lives${Math.round(e1*10)==Math.round(e2*10)?' (pareil qu’avant)':` (avant : ${nf(e2)})`}.`)}
   return o.join('');
 }
 
-/* Indicateurs clés TikTok */
-const UNQ='Somme des lives : un même spectateur peut être compté plusieurs fois';
+/* Les 12 indicateurs clés de TikTok, avec une explication simple */
 const KP=[
- ['Total des vues','v',nf],['Diamants','di',n=>'💎 '+nf(n)],['Donateur(trice)s','dn',nf],['Nouveaux(elles) followers','fo',nf],['Commentaires','c',nf],['J’aime','l',nf],
- ['Partages','sh',nf],['Spectateur(trice)s uniques','u',nf,UNQ],['Spectateur(trice)s actif(ve)s','ac',nf,UNQ],['Durée de visionnage moyenne','w',fw,'Moyenne pondérée par les vues'],
- ['Plus grand nombre de spectateurs','k',nf,'Meilleur pic sur la période'],['Moyenne de spectateurs','a',nf,'Moyenne pondérée par la durée des lives']
+ ['Total des vues','v',nf,'Combien de fois tes lives ont été regardés.'],['Diamants','di',n=>'💎 '+nf(n),'Les cadeaux que tu as reçus.'],['Donateur(trice)s','dn',nf,'Les personnes qui t’ont fait un cadeau.'],['Nouveaux(elles) followers','fo',nf,'Les personnes qui se sont abonnées pendant tes lives.'],
+ ['Commentaires','c',nf,'Les messages écrits dans le chat.'],['J’aime','l',nf,'Les cœurs envoyés pendant tes lives.'],['Partages','sh',nf,'Combien de fois on a partagé ton live.'],['Spectateur(trice)s uniques','u',nf,'Les personnes différentes venues voir. On les compte une fois par live.'],
+ ['Spectateur(trice)s actif(ve)s','ac',nf,'Celles qui ont écrit, envoyé un cœur ou un cadeau.'],['Durée de visionnage moyenne','w',fw,'Le temps que chaque personne reste.'],['Plus grand nombre de spectateurs','k',nf,'Le plus de monde en même temps.'],['Moyenne de spectateurs','a',nf,'Le nombre moyen de personnes en même temps.']
 ];
-const CH={spect:['Spectateurs',[['k','Pic','#25f4ee'],['a','Moyenne','#8a93a2',1]]],v:['Vues',[['v','Total des vues','#25f4ee']]],fo:['Followers',[['fo','Nouveaux followers','#25f4ee']]],cum:['Abonnés',[['cum','Total d’abonnés','#25f4ee']]],l:['J’aime',[['l','J’aime','#25f4ee']]],di:['Diamants',[['di','Diamants','#25f4ee']]]};
+const CH={
+ spect:['Spectateurs',[['k','Le plus de monde en même temps','#25f4ee'],['a','En moyenne','#8a93a2',1]],'Chaque point est un live. Plus la ligne est haute, plus il y avait de monde.'],
+ v:['Vues',[['v','Vues','#25f4ee']],'Chaque point est un live : combien de fois il a été regardé.'],
+ fo:['Nouveaux followers',[['fo','Nouveaux followers','#25f4ee']],'Chaque point est un live : combien de personnes se sont abonnées.'],
+ cum:['Abonnés',[['cum','Ton total d’abonnés','#25f4ee']],'Ton nombre total d’abonnés, live après live.']
+};
 const cv=(l,k)=>k=='cum'?(CUM.get(l.id)||0):l[k];
 
 /* Blocs */
-const ctl=()=>`<div class="ctl"><div class="seg" role="group" aria-label="Période">${[[7,'7 j'],[30,'30 j'],[90,'90 j'],[0,'Tout']].map(([k,t])=>`<button data-per="${k}" aria-pressed="${ui.per==k}">${t}</button>`).join('')}</div></div>`;
+const ctl=()=>`<div class="ctl"><div class="seg" role="group" aria-label="Période">${[[7,'7 jours'],[30,'30 jours'],[90,'90 jours'],[0,'Tout']].map(([k,t])=>`<button data-per="${k}" aria-pressed="${ui.per==k}">${t}</button>`).join('')}</div></div>`;
 function chart(L){
-  const ls=CH[ui.m][1],seg=`<div class="seg" role="group" aria-label="Indicateur du graphique">${Object.entries(CH).map(([k,c])=>`<button data-m="${k}" aria-pressed="${ui.m==k}">${c[0]}</button>`).join('')}</div>`;
-  if(L.length<2)return seg+'<p class="mu" style="margin-top:14px">Il faut au moins 2 lives sur la période pour tracer la courbe.</p>';
+  const ls=CH[ui.m][1],seg=`<div class="seg" role="group" aria-label="Choisis ce que tu veux voir">${Object.entries(CH).map(([k,c])=>`<button data-m="${k}" aria-pressed="${ui.m==k}">${c[0]}</button>`).join('')}</div>`;
+  if(L.length<2)return seg+'<p class="mu" style="margin-top:14px">Il faut au moins 2 lives sur cette période pour dessiner la courbe.</p>';
   const W=720,H=210,m=28,mx=Math.max(1,...L.flatMap(l=>ls.map(x=>cv(l,x[0])))),X=i=>m+i*(W-2*m)/(L.length-1),Y=v=>H-26-v/mx*(H-46),pa=k=>L.map((l,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(cv(l,k)).toFixed(1)).join('');
-  return seg+`<div class="leg">${ls.map(x=>`<span><i class="dot" style="background:${x[2]}"></i>${x[1]}</span>`).join('')}</div><svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${CH[ui.m][0]} par live"><g stroke="#1c232d">${[0,.5,1].map(f=>`<line x1="${m}" x2="${W-m}" y1="${Y(mx*f)}" y2="${Y(mx*f)}"/>`).join('')}</g>${[0,.5,1].map(f=>`<text x="${m}" y="${Y(mx*f)-5}">${nf(mx*f)}</text>`).join('')}${ls.slice().reverse().map(x=>`<path d="${pa(x[0])}" fill="none" stroke="${x[2]}" stroke-width="${x[3]?2:2.5}"${x[3]?' stroke-dasharray="5 4"':''}/>`).join('')}${L.map((l,i)=>`<circle cx="${X(i)}" cy="${Y(cv(l,ls[0][0]))}" r="4" fill="${ls[0][2]}"><title>${fd(l.date)} · ${esc(l.g)} : ${ls.map(x=>x[1]+' '+nf(cv(l,x[0]))).join(', ')}</title></circle>`).join('')}<text x="${m}" y="${H-6}">${fd(L[0].date)}</text><text x="${W-m}" y="${H-6}" text-anchor="end">${fd(L[L.length-1].date)}</text></svg>`;
+  return seg+`<div class="leg">${ls.map(x=>`<span><i class="dot" style="background:${x[2]}"></i>${x[1]}</span>`).join('')}</div><svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${CH[ui.m][0]}, live par live"><g stroke="#1c232d">${[0,.5,1].map(f=>`<line x1="${m}" x2="${W-m}" y1="${Y(mx*f)}" y2="${Y(mx*f)}"/>`).join('')}</g>${[0,.5,1].map(f=>`<text x="${m}" y="${Y(mx*f)-5}">${nf(mx*f)}</text>`).join('')}${ls.slice().reverse().map(x=>`<path d="${pa(x[0])}" fill="none" stroke="${x[2]}" stroke-width="${x[3]?2:2.5}"${x[3]?' stroke-dasharray="5 4"':''}/>`).join('')}${L.map((l,i)=>`<circle cx="${X(i)}" cy="${Y(cv(l,ls[0][0]))}" r="4" fill="${ls[0][2]}"><title>${fd(l.date)} · ${esc(l.g)} : ${ls.map(x=>x[1]+' '+nf(cv(l,x[0]))).join(', ')}</title></circle>`).join('')}<text x="${m}" y="${H-6}">${fd(L[0].date)}</text><text x="${W-m}" y="${H-6}" text-anchor="end">${fd(L[L.length-1].date)}</text></svg><p class="note">${CH[ui.m][2]}</p>`;
 }
 function pchart(R,tg){
-  if(TR.length<2)return'<p class="mu" style="margin-top:14px">Il faut au moins 2 lives pour tracer la courbe.</p>';
+  if(TR.length<2)return'<p class="mu" style="margin-top:14px">Il faut au moins 2 lives pour dessiner la courbe.</p>';
   const W=720,H=230,m=34,td=tdn(),c=cur(),x0=TR[0].d,pr=!!R&&R.perDay>0&&c<tg,hz=pr?Math.min(Math.ceil((tg-c)/R.perDay),180):0,x1=Math.max(td,TR[TR.length-1].d)+hz;
   const lo=Math.min(S.goal.s,...TR.map(x=>x.c));let top=Math.max(...TR.map(x=>x.c),pr?tg:0);if(top<=lo)top=lo+1;
   const X=d=>m+(d-x0)/Math.max(1,x1-x0)*(W-2*m),Y=v=>H-28-(v-lo)/(top-lo)*(H-52);
   const act=TR.map((x,i)=>(i?'L':'M')+X(x.d).toFixed(1)+' '+Y(x.c).toFixed(1)).join('');
   const prj=pr?`<path d="M${X(td).toFixed(1)} ${Y(c).toFixed(1)}L${X(td+hz).toFixed(1)} ${Y(c+R.perDay*hz).toFixed(1)}" fill="none" stroke="#fe2c55" stroke-width="2" stroke-dasharray="5 4"/>`:'';
-  return`<div class="leg"><span><i class="dot" style="background:var(--ac)"></i>Total d’abonnés</span>${pr?'<span><i class="dot" style="background:var(--pk)"></i>Prévision</span>':''}</div><svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Total d’abonnés et prévision"><g stroke="#1c232d">${[0,.5,1].map(f=>`<line x1="${m}" x2="${W-m}" y1="${Y(lo+(top-lo)*f)}" y2="${Y(lo+(top-lo)*f)}"/>`).join('')}</g>${[0,.5,1].map(f=>`<text x="${m}" y="${Y(lo+(top-lo)*f)-5}">${nf(lo+(top-lo)*f)}</text>`).join('')}${pr?`<text x="${W-m}" y="${Y(tg)-6}" text-anchor="end">Palier ${nf(tg)}</text>`:''}<path d="${act}" fill="none" stroke="#25f4ee" stroke-width="2.5"/>${prj}${TR.map(x=>`<circle cx="${X(x.d)}" cy="${Y(x.c)}" r="3.5" fill="#25f4ee"><title>${fd(x.l.date)} · ${nf(x.c)} abonnés</title></circle>`).join('')}<text x="${m}" y="${H-6}">${fdate(x0)}</text><text x="${W-m}" y="${H-6}" text-anchor="end">${fdate(x1)}</text></svg>`;
+  return`<div class="leg"><span><i class="dot" style="background:var(--ac)"></i>Ton nombre d’abonnés</span>${pr?'<span><i class="dot" style="background:var(--pk)"></i>Ce qui pourrait arriver si tu continues pareil</span>':''}</div><svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ton nombre d’abonnés et la prévision"><g stroke="#1c232d">${[0,.5,1].map(f=>`<line x1="${m}" x2="${W-m}" y1="${Y(lo+(top-lo)*f)}" y2="${Y(lo+(top-lo)*f)}"/>`).join('')}</g>${[0,.5,1].map(f=>`<text x="${m}" y="${Y(lo+(top-lo)*f)-5}">${nf(lo+(top-lo)*f)}</text>`).join('')}${pr?`<text x="${W-m}" y="${Y(tg)-6}" text-anchor="end">Prochaine étape : ${nf(tg)}</text>`:''}<path d="${act}" fill="none" stroke="#25f4ee" stroke-width="2.5"/>${prj}${TR.map(x=>`<circle cx="${X(x.d)}" cy="${Y(x.c)}" r="3.5" fill="#25f4ee"><title>${fd(x.l.date)} · ${nf(x.c)} abonnés</title></circle>`).join('')}<text x="${m}" y="${H-6}">${fdate(x0)}</text><text x="${W-m}" y="${H-6}" text-anchor="end">${fdate(x1)}</text></svg>`;
 }
 function heat(L){
   const c=Array.from({length:28},()=>[0,0]);L.forEach(l=>{const i=wd(l.date)*4+slot(l.time);c[i][0]+=l.a;c[i][1]++});
   const mx=Math.max(1,...c.map(x=>x[1]?x[0]/x[1]:0));
-  return`<div class="heat" role="img" aria-label="Spectateurs moyens par jour et créneau"><i></i>${SL.map(s=>`<b style="font-weight:500">${s}</b>`).join('')}${DJ.map((d,r)=>`<b style="font-weight:500">${d}</b>`+[0,1,2,3].map(s=>{const[x,n]=c[r*4+s],v=n?x/n:0,al=.15+.75*v/mx;return`<span style="${n?`background:rgba(37,244,238,${al.toFixed(2)});${al>.55?'color:#06201f;font-weight:600':''}`:''}" title="${n} live(s)">${n?nf(v):''}</span>`}).join('')).join('')}</div>`;
+  return`<div class="heat" role="img" aria-label="Personnes qui regardent en moyenne, par jour et par moment"><i></i>${SL.map(s=>`<b style="font-weight:500">${s}</b>`).join('')}${DJ.map((d,r)=>`<b style="font-weight:500">${d}</b>`+[0,1,2,3].map(s=>{const[x,n]=c[r*4+s],v=n?x/n:0,al=.15+.75*v/mx;return`<span style="${n?`background:rgba(37,244,238,${al.toFixed(2)});${al>.55?'color:#06201f;font-weight:600':''}`:''}" title="${plur(n,'live')}">${n?nf(v):''}</span>`}).join('')).join('')}</div><p class="note">Le chiffre dans une case = le nombre de personnes qui regardent en moyenne. Plus la case est claire, plus il y a de monde.</p>`;
 }
 function cal(){
   const td=tdn(),N=16,s0=td-wd(iso(new Date()))-(N-1)*7,by={};
   S.lives.forEach(l=>{const k=dn(l.date),b=by[k]=by[k]||{n:0,d:0};b.n++;b.d+=l.d});
   let c='',mo='';
-  for(let i=0;i<N*7;i++){const d=s0+i,b=by[d];c+=`<i class="cd${d>td?' f':''}${d==td?' t':''}"${b?` style="background:rgba(37,244,238,${(.3+.7*Math.min(1,b.d/180)).toFixed(2)})"`:''} title="${fdate(d)} : ${b?plur(b.n,'live')+' · '+dur(b.d):'aucun live'}"></i>`}
+  for(let i=0;i<N*7;i++){const d=s0+i,b=by[d];c+=`<i class="cd${d>td?' f':''}${d==td?' t':''}"${b?` style="background:rgba(37,244,238,${(.3+.7*Math.min(1,b.d/180)).toFixed(2)})"`:''} title="${fdate(d)} : ${b?plur(b.n,'live')+' · '+dur(b.d):'pas de live'}"></i>`}
   for(let j=0;j<N;j++){const dt=new Date((s0+j*7)*D);mo+=`<span>${dt.getUTCDate()<=7?dt.toLocaleDateString('fr-FR',{month:'short',timeZone:'UTC'}):''}</span>`}
-  return`<div class="calwrap" role="img" aria-label="Calendrier des lives sur 16 semaines"><div class="calw">${DJ.map(x=>`<span>${x}</span>`).join('')}</div><div><div class="calm">${mo}</div><div class="cal">${c}</div></div></div>`;
+  return`<div class="calwrap" role="img" aria-label="Calendrier de tes lives sur 16 semaines"><div class="calw">${DJ.map(x=>`<span>${x}</span>`).join('')}</div><div><div class="calm">${mo}</div><div class="cal">${c}</div></div></div>`;
 }
 function watch(){
-  const L=S.lives.slice().sort((a,b)=>ts(b)-ts(a)),o=[],li=(c,h)=>`<li><i class="dot" style="background:${c}"></i><span>${h}</span></li>`;
-  if(!L.length)return'<li class="mu">Rien à surveiller pour l’instant.</li>';
+  const L=S.lives.slice().sort((a,b)=>ts(b)-ts(a)),o=[],li=(e,h)=>`<li><span class="em">${e}</span><span>${h}</span></li>`;
+  if(!L.length)return'<li class="mu">Rien pour l’instant. Fais ton premier live, puis enregistre-le !</li>';
   const d=Math.floor((Date.now()-ts(L[0]))/864e5),wk=L.filter(l=>Date.now()-ts(l)<7*864e5),r=reg();
-  if(d>=5)o.push(li('var(--r)',`<b>${d} jours</b> sans live.`));
-  if(r.cs>=2&&!r.today)o.push(li('var(--pk)',`Série de <b>${r.cs} jours</b> : fais un live aujourd’hui pour la garder.`));
-  if(wk.length)o.push(li('var(--ac)',`<b>${wk.length} live${wk.length>1?'s':''}</b> ces 7 derniers jours (${dur(sum(wk,'d'))}).`));
+  if(d>=5)o.push(li('😴',`Tu n’as pas fait de live depuis <b>${d} jours</b>. Lance-toi ce soir !`));
+  if(r.cs>=2&&!r.today)o.push(li('🔥',`Tu as fait des lives <b>${r.cs} jours d’affilée</b>. Fais ton live aujourd’hui pour continuer !`));
+  if(r.cs>=2&&r.today)o.push(li('🔥',`Bravo : <b>${r.cs} jours d’affilée</b> avec un live !`));
+  if(wk.length)o.push(li('🎬',`<b>${plur(wk.length,'live')}</b> ces 7 derniers jours (${dur(sum(wk,'d'))} en tout).`));
   if(L.length>=4){
-    const G=grp(L,l=>l.g).filter(x=>x.n>=2),f=G.slice().sort((a,b)=>b.fph-a.fph)[0],rt=G.slice().sort((a,b)=>b.w-a.w)[0],s=grp(L,l=>SL[slot(l.time)])[0];
-    if(f&&f.fph>0)o.push(li('var(--g)',`<b>${esc(f.k)}</b> fait gagner le plus de followers : ${nf(f.fph)}/h.`));
-    if(rt&&rt.w>0)o.push(li('var(--pk)',`<b>${esc(rt.k)}</b> garde le public le plus longtemps (${fw(rt.w)}).`));
-    if(s)o.push(li('var(--ac)',`Meilleur créneau : <b>${s.k.toLowerCase()}</b> (${nf(s.avg)} spectateurs en moyenne).`));
+    const G=grp(L,l=>l.g).filter(x=>x.n>=2),f=G.slice().sort((a,b)=>b.fph-a.fph)[0],rt=G.slice().sort((a,b)=>b.w-a.w)[0],s=grp(L,l=>slot(l.time))[0];
+    if(f&&f.fph>0)o.push(li('➕',`Avec « <b>${esc(f.k)}</b> », tu gagnes le plus de followers (environ ${nf(f.fph)} par heure).`));
+    if(rt&&rt.w>0)o.push(li('⏱️',`Avec « <b>${esc(rt.k)}</b> », les gens restent le plus longtemps (${fw(rt.w)}).`));
+    if(s)o.push(li('🕗',`Ton meilleur moment : <b>${SLA[+s.k]}</b> (${pp(s.avg)} en moyenne).`));
   }
-  return o.join('')||'<li class="mu">Aucune alerte. Continue comme ça.</li>';
+  return o.join('')||'<li class="mu">Tout va bien, continue comme ça ! 👍</li>';
 }
 function goalBox(){
   const g=S.goal,c=cur(),R=rhythm(),nx=nextStep(),r=reg(),p=Math.min(100,c/g.t*100);
-  return`<div class="big">${nf(c)}<span> / ${nf(g.t)}</span></div><div class="bar" style="margin:10px 0 8px"><i style="width:${p}%"></i></div>
-  <p class="note" style="margin:0">${nx?`Prochain palier <b>${nf(nx)}</b> : ${etaTxt(nx,R)}`:'Objectif atteint.'}</p>
-  <p class="note">Série : <b>${r.cs}</b> jour${r.cs>1?'s':''} · Semaine : <b>${r.wkDays}/${g.wk}</b> jours de live</p>
-  <p class="note" style="margin-top:12px"><a href="#" data-v="pro" style="color:var(--mu)">Voir la progression</a></p>`;
+  return`<div class="big">${nf(c)}<span> / ${nf(g.t)} abonnés</span></div><div class="bar" style="margin:10px 0 8px"><i style="width:${p}%"></i></div>
+  <p class="note" style="margin:0">${nx?`🎯 Prochaine étape : <b>${nf(nx)} abonnés</b><br>${etaTxt(nx,R)}`:'🎉 Tu as atteint ton objectif !'}</p>
+  <p class="note">🔥 <b>${r.cs}</b> ${pl(r.cs,'jour')} d’affilée</p>
+  <p class="note" style="margin-top:4px">📅 Cette semaine : <b>${r.wkDays}</b> ${pl(r.wkDays,'jour')} de live sur ${g.wk} prévus</p>
+  <p class="note" style="margin-top:12px"><a href="#" data-v="pro" style="color:var(--mu)">Voir toute ma progression</a></p>`;
 }
-const liveRow=l=>`<button class="row" data-id="${l.id}"><span><b>${esc(l.g)}</b>${star(l)}<small>${fd(l.date)} · ${dur(l.d)}</small></span><span class="m"><b>${nf(l.v)}</b><small>vues</small></span><span class="m"><b style="color:var(--g)">+${l.fo}</b><small>followers</small></span></button>`;
+const liveRow=l=>`<button class="row" data-id="${l.id}"><span><b>${esc(l.g)}</b>${star(l)}<small>${fd(l.date)} · ${dur(l.d)}</small></span><span class="m"><b>${nf(l.v)}</b><small>vues</small></span><span class="m"><b style="color:var(--g)">+${l.fo}</b><small>${pl(l.fo,'follower')}</small></span></button>`;
 
-/* Vues */
+/* Pages */
 function vDash(){
   const L=sel(0).sort((a,b)=>ts(a)-ts(b)),A=st(L),B=st(sel(1)),last=S.lives.slice().sort((a,b)=>ts(b)-ts(a)).slice(0,5);
   const now=new Date(),date=now.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),hi=now.getHours()>=18?'Bonsoir':'Bonjour';
-  return`<div class="head"><div><div class="cap">${date[0].toUpperCase()+date.slice(1)}</div><h1>${hi} ${esc(who)}.<br><span>${A.n?`${A.n} live${A.n>1?'s':''} · ${fw(A.h*3600)}`:'Aucun live sur la période.'}</span></h1></div><button class="btn p" data-act="new">+ Nouveau live</button></div>${ctl()}
-  <h2 style="margin:28px 0 0">Indicateurs clés</h2>
-  <div class="kpis">${KP.map(([t,k,f,tip])=>`<div${tip?` title="${tip}"`:''}><b>${f(A[k])}</b><span class="mu">${t}</span>${delta(A[k],B[k])}</div>`).join('')}</div>
-  <p class="note">Spectateurs uniques et actifs : somme des lives de la période. Durée de visionnage et moyenne de spectateurs : moyennes pondérées.</p>
-  ${S.lives.length?'':'<div class="empty">Aucun live enregistré. Ajoute ton premier live, ou charge des exemples dans Données pour voir le tableau de bord.</div>'}
-  <div class="cols"><div><section><h2>Évolution par live</h2>${chart(L)}</section><section><h2>Meilleurs créneaux<small>spectateurs moyens</small></h2>${heat(L)}</section></div>
-  <div><section><h2>Objectif<small>abonnés</small></h2>${goalBox()}</section><section><h2>À surveiller</h2><ul class="l">${watch()}</ul></section><section><h2>Derniers lives<small><a href="#" data-v="lives" style="color:var(--mu)">Tout voir</a></small></h2>${last.map(liveRow).join('')||'<p class="mu">Aucun live.</p>'}</section></div></div>`;
+  const card=(em,t,val,p,k)=>`<div class="card"><span class="em">${em}</span><span class="t">${t}</span><b>${val}</b><p>${p}</p>${cmp(A[k],B[k])}</div>`;
+  return`<div class="head"><div><div class="cap">${date[0].toUpperCase()+date.slice(1)}</div><h1>${hi} ${esc(who)}.</h1><p class="say" style="margin:10px 0 0;color:var(--mu)">${A.n?`Sur ${PL[ui.per]} : <b>${plur(A.n,'live')}</b> et <b>${nf(A.fo)} ${pl(A.fo,'nouveau follower')}</b>.`:'Aucun live sur cette période.'}</p></div><button class="btn p" data-act="new">+ Nouveau live</button></div>${ctl()}
+  <div class="cards">${card('👀','Personnes qui regardent',nf(A.a),'En moyenne, autant de personnes regardent ton live en même temps.','a')}${card('➕','Nouveaux followers',nf(A.fo),'Les personnes qui se sont abonnées pendant tes lives.','fo')}${card('⏱️','Temps passé par personne',fw(A.w),'Chaque personne reste ce temps-là, en moyenne.','w')}${card('💎','Diamants',nf(A.di),'Les cadeaux que les spectateurs t’ont faits.','di')}</div>
+  <div class="ctl" style="margin-top:16px"><button class="btn" data-act="all">${ui.all?'Cacher les autres chiffres':'Voir tous les chiffres de TikTok'}</button></div>
+  ${ui.all?`<div class="all">${KP.map(([t,k,f,e])=>`<div><span class="t">${t}</span><b>${f(A[k])}</b><p>${e}</p>${cmpS(A[k],B[k])}</div>`).join('')}</div><p class="note">Ce sont les mêmes noms que dans TikTok Studio, « Indicateurs clés ».</p>`:''}
+  ${S.lives.length?'':'<div class="empty">Tu n’as pas encore enregistré de live. Appuie sur « + Nouveau live » après ton prochain live, ou va dans Réglages pour charger des exemples.</div>'}
+  <div class="cols"><div><section><h2>Tes lives, un par un</h2>${chart(L)}</section><section><h2>Quand tes lives marchent le mieux</h2>${heat(L)}</section></div>
+  <div><section><h2>Ton objectif</h2>${goalBox()}</section><section><h2>Pour toi aujourd’hui</h2><ul class="l">${watch()}</ul></section><section><h2>Derniers lives<small><a href="#" data-v="lives" style="color:var(--mu)">Tout voir</a></small></h2>${last.map(liveRow).join('')||'<p class="mu">Aucun live.</p>'}</section></div></div>`;
 }
 function vPro(){
   const g=S.goal,c=cur(),R=rhythm(),ST=stepsAll(),nx=ST.find(p=>p>c),tg=nx||g.t,r=reg(),tr=trend(),RC=recs(),pct=Math.min(100,c/g.t*100);
-  const when=p=>{if(g.s>=p)return'avant ton 1er live';const h=TR.find(x=>x.c>=p);return h?'le '+fdate(h.d):''};
-  const k4=(b,t,s)=>`<div><b>${b}</b><span class="mu">${t}</span>${s||'<small class="mu">&nbsp;</small>'}</div>`;
-  return`<div class="head"><div><div class="cap">Objectif ${nf(g.t)} abonnés</div><h1>${nf(c)} abonnés.<br><span>${c>=g.t?'Objectif atteint.':nf(pct)+' % du chemin.'}</span></h1></div></div>
-  <div class="bar" style="height:8px;margin-top:18px"><i style="width:${pct}%"></i></div>
-  <section style="margin-top:26px"><h2>Prévision<small>${R?`d’après les ${R.W} derniers jours`:''}</small></h2>
-   <div class="kpis k4" style="margin-top:0">${k4(R?nf(R.perDay):'—','Followers / jour')}${k4(R?nf(R.perLive):'—','Followers / live')}${k4(R?nf(R.perWeek):'—','Jours de live / semaine')}${k4(nx?nf(nx):'—','Prochain palier',`<small class="mu">${nx?etaTxt(nx,R):'objectif atteint'}</small>`)}</div>
+  const when=p=>{if(g.s>=p)return'avant ton premier live';const h=TR.find(x=>x.c>=p);return h?'le '+fdate(h.d):''};
+  let say,say2='';
+  if(!nx)say='Bravo, tu as atteint ton objectif ! 🎉';
+  else if(!R)say='Fais encore quelques lives (au moins 3, sur 3 jours différents) et je pourrai calculer quand tu atteindras la prochaine étape.';
+  else if(!(R.perDay>0))say='Ces derniers jours, tu n’as pas gagné de followers, donc je ne peux pas encore calculer la date. Continue, ça va venir !';
+  else{const d=Math.ceil((nx-c)/R.perDay);
+    say=d>1095?`À ce rythme, il faudrait plus de 3 ans pour arriver à ${nf(nx)} abonnés. Pour y arriver plus vite, il faut gagner plus de followers à chaque live.`:`Si tu continues comme ces derniers jours, tu auras <b>${nf(nx)} abonnés</b> vers le <b>${fdate(tdn()+d)}</b>, dans <b>${plur(d,'jour')}</b>.`;
+    if(R.perLive>0&&d<=1095){const dd=Math.ceil((nx-c)/R.perLive);if(dd<d)say2=`Avec un live <b>chaque jour</b>, tu y serais plus vite : vers le ${fdate(tdn()+dd)}, dans ${plur(dd,'jour')}.`}}
+  const rh=R?`Ces ${R.W} derniers jours, tu as gagné environ <b>${nf(R.perDay)} ${pl(R.perDay,'follower')} par jour</b> (${nf(R.perLive)} par live), en faisant des lives <b>${nf(R.perWeek)} ${pl(R.perWeek,'jour')} par semaine</b>.`:'';
+  const cd=(em,t,val,p)=>`<div class="card"><span class="em">${em}</span><span class="t">${t}</span><b>${val}</b><p>${p}</p></div>`;
+  return`<div class="head"><div><div class="cap">Ta progression</div><h1>${nf(c)} abonnés.<br><span>${c>=g.t?'Tu as atteint ton objectif ! 🎉':`Encore ${nf(g.t-c)} pour arriver à ${nf(g.t)}.`}</span></h1></div></div>
+  <div class="bar" style="height:10px;margin-top:18px"><i style="width:${pct}%"></i></div>
+  <section style="margin-top:26px"><h2>Quand vas-tu y arriver ?</h2>
+   <p class="say">${say}</p>${say2?`<p class="say">${say2}</p>`:''}
    ${pchart(R,tg)}
-   <p class="note">Estimation linéaire à partir de ton rythme récent : un live ou une vidéo qui perce peut tout accélérer. Renseigne le total d’abonnés après chaque live pour une courbe plus juste.</p></section>
-  <section><h2>Paliers</h2><div class="tw"><table><thead><tr><th>Palier</th><th>Statut</th><th>Au rythme actuel</th><th>À 1 live par jour</th></tr></thead><tbody>${ST.map(p=>{const done=c>=p;return`<tr${p==nx?' style="font-weight:600"':''}><td>${done?'✓ ':''}${nf(p)}${p==g.t?' <span class="mu">(objectif)</span>':''}</td><td>${done?'atteint '+when(p):'encore '+nf(p-c)}</td><td>${done?'':etaTxt(p,R)}</td><td>${done?'':etaTxt(p,R,1)}</td></tr>`}).join('')}</tbody></table></div></section>
-  <section><h2>Régularité</h2>
-   <div class="kpis k4" style="margin-top:0">${k4(r.cs,'Série en cours (jours)',`<small class="${r.today?'up':'mu'}">${r.today?'live fait aujourd’hui':r.cs?'live à faire aujourd’hui':'&nbsp;'}</small>`)}${k4(r.best,'Record de série')}${k4(r.act30,'Jours de live (30 derniers)')}${k4(r.wkDays+'/'+g.wk,'Cette semaine',`<small class="${r.wkDays>=g.wk?'up':'mu'}">${r.wkDays>=g.wk?'objectif atteint':'objectif : '+g.wk+' jours de live'}</small>`)}</div>
-   ${cal()}<p class="note">Une case = un jour (16 dernières semaines, lundi en haut). Plus elle est lumineuse, plus le live était long (3 h = maximum).</p></section>
-  <div class="cols"><div><section><h2>Records personnels</h2>${RC.length?RC.map(x=>`<button class="row t2" data-id="${x.b.id}"><span>${x.t}<small>${esc(x.b.g)} · ${fd(x.b.date)}</small></span><span class="m"><b>${x.f(x.b[x.k])}</b></span></button>`).join(''):'<p class="mu">Aucun live.</p>'}</section></div>
-  <div><section><h2>Tendance<small>7 derniers lives vs 7 précédents</small></h2>${tr?tr.map(x=>`<div class="row"><span>${x.t}<small>moyenne par live</small></span><span class="m"><b>${x.f(x.a)}</b></span><span class="m">${dlt(x.a,x.b,'')}</span></div>`).join(''):'<p class="mu">Il faut au moins 10 lives pour comparer.</p>'}</section></div></div>`;
+   <p class="note">${rh}${rh?' ':''}C’est une estimation : un live ou une vidéo qui plaît beaucoup peut tout accélérer. Écris ton total d’abonnés après chaque live pour que la courbe soit plus juste.</p></section>
+  <section><h2>Tes étapes</h2><ul class="l">${ST.map(p=>{const done=c>=p;return`<li><span class="em">${done?'✅':p==nx?'🎯':'⚪'}</span><span><b>${nf(p)} abonnés</b>${p==g.t?' (ton objectif final)':''}<br><span class="mu">${done?'Atteint '+when(p)+'.':(p==nx?'Prochaine étape : ':'')+etaTxt(p,R)+'.'}</span></span></li>`}).join('')}</ul></section>
+  <section><h2>Tes jours de live</h2>
+   <div class="cards c3">${cd('🔥',`${r.cs>1?'Jours':'Jour'} d’affilée`,r.cs,r.today?'Tu as déjà fait ton live aujourd’hui, bravo !':r.cs?'Fais ton live aujourd’hui pour continuer !':'Fais un live pour commencer une série.')}${cd('🏆','Ton record',r.best,'Ton plus long enchaînement de jours avec un live.')}${cd('📅','Cette semaine',r.wkDays+' / '+g.wk,r.wkDays>=g.wk?'Objectif de la semaine atteint ✅':`jours de live faits, sur ${g.wk} prévus.`)}</div>
+   ${cal()}<p class="note">Chaque case est un jour (les 16 dernières semaines, lundi en haut). Case allumée = tu as fait un live ce jour-là. Plus elle brille, plus ton live était long.</p></section>
+  <div class="cols"><div><section><h2>Tes records</h2>${RC.length?RC.map(x=>`<button class="row t2" data-id="${x.b.id}"><span>${x.t}<small>${esc(x.b.g)} · ${fd(x.b.date)}</small></span><span class="m"><b>${x.f(x.b[x.k])}</b></span></button>`).join(''):'<p class="mu">Pas encore de live enregistré.</p>'}</section></div>
+  <div><section><h2>Ça progresse ?<small>tes 7 derniers lives comparés aux 7 d’avant</small></h2>${tr?tr.map(x=>`<div class="row"><span>${x.t}<small>en moyenne par live</small></span><span class="m"><b>${x.f(x.a)}</b></span><span class="m">${verdict(x.a,x.b)}</span></div>`).join(''):'<p class="mu">Il faut au moins 10 lives pour comparer.</p>'}</section></div></div>`;
 }
 function vLives(){
   const [k,dir]=ui.sort,q=ui.q.trim().toLowerCase(),val=l=>k=='date'?ts(l):l[k];
   const L=S.lives.filter(l=>!q||(l.g+' '+l.note).toLowerCase().includes(q)).sort((a,b)=>{const x=val(a),y=val(b);return(typeof x=='string'?x.localeCompare(y):x-y)*dir});
-  const H=[['date','Date'],['g','Contenu'],['d','Durée'],['v','Vues'],['k','Pic'],['a','Moyenne'],['fo','Followers'],['di','Diamants'],['l','J’aime']];
+  const H=[['date','Date'],['g','Titre'],['d','Durée'],['v','Vues'],['k','Le plus de monde'],['a','En moyenne'],['fo','Nouveaux followers'],['di','Diamants'],['l','J’aime']];
   const md=S.lives.length>=5?med(S.lives.map(l=>l.a)):0,ar=l=>md?(l.a>=md*1.2?' <small class="up">▲</small>':l.a<=md*.8?' <small class="dn">▼</small>':''):'';
-  return`<div class="head"><h1>Lives<br><span>${L.length} live${L.length>1?'s':''}${q?' trouvé'+(L.length>1?'s':''):''}.</span></h1><button class="btn p" data-act="new">+ Nouveau live</button></div>
-  <section style="margin-top:20px"><div class="tw"><table><thead><tr>${H.map(([a,t])=>`<th data-sort="${a}" aria-sort="${k==a?(dir>0?'ascending':'descending'):'none'}">${t}${k==a?(dir>0?' ↑':' ↓'):''}</th>`).join('')}</tr></thead><tbody>${L.map(l=>`<tr class="r" tabindex="0" data-id="${l.id}"><td>${fd(l.date)} ${l.time}</td><td title="${esc(l.note)}">${esc(l.g)}${star(l)}</td><td>${dur(l.d)}</td><td>${nf(l.v)}</td><td>${l.k}</td><td>${l.a}${ar(l)}</td><td>+${l.fo}</td><td>${l.di}</td><td>${nf(l.l)}</td></tr>`).join('')}</tbody></table></div>${L.length?'':'<p class="empty">Aucun live ne correspond.</p>'}${md?`<p class="note">★ record personnel · ▲ ▼ moyenne de spectateurs à plus ou moins 20 % de ta médiane (${nf(md)}).</p>`:''}</section>`;
+  return`<div class="head"><h1>Mes lives<br><span>${plur(L.length,'live')}${q?' trouvé'+(L.length>1?'s':''):''}.</span></h1><button class="btn p" data-act="new">+ Nouveau live</button></div>
+  <section style="margin-top:20px"><div class="tw"><table><thead><tr>${H.map(([a,t])=>`<th data-sort="${a}" aria-sort="${k==a?(dir>0?'ascending':'descending'):'none'}">${t}${k==a?(dir>0?' ↑':' ↓'):''}</th>`).join('')}</tr></thead><tbody>${L.map(l=>`<tr class="r" tabindex="0" data-id="${l.id}"><td>${fd(l.date)} ${l.time}</td><td title="${esc(l.note)}">${esc(l.g)}${star(l)}</td><td>${dur(l.d)}</td><td>${nf(l.v)}</td><td>${l.k}</td><td>${l.a}${ar(l)}</td><td>+${l.fo}</td><td>${l.di}</td><td>${nf(l.l)}</td></tr>`).join('')}</tbody></table></div>${L.length?'':'<p class="empty">Aucun live ne correspond.</p>'}<p class="note">Clique sur un live pour le modifier.${md?` ★ = un de tes records. ▲ = plus de monde que d’habitude, ▼ = moins que d’habitude (d’habitude : environ ${nf(md)} personnes).`:''}</p></section>`;
 }
 function vAna(){
-  const L=sel(0),mx=G=>Math.max(1,...G.map(x=>x.avg));
-  const tab=(t,lb,G)=>`<section><h2>${t}</h2><div class="tw"><table><thead><tr><th>${lb}</th><th>Lives</th><th>Spectateurs moy.</th><th></th><th>Vues/h</th><th>Followers/h</th><th>Diamants/h</th><th>Visionnage moy.</th><th>Conversion</th></tr></thead><tbody>${G.map(g=>`<tr><td>${esc(g.k)}</td><td>${g.n}</td><td>${nf(g.avg)}</td><td style="width:18%"><div class="bar"><i style="width:${g.avg/mx(G)*100}%"></i></div></td><td>${nf(g.vph)}</td><td>${nf(g.fph)}</td><td>${nf(g.dph)}</td><td>${fw(g.w)}</td><td>${nf(g.conv)} %</td></tr>`).join('')}</tbody></table></div></section>`;
-  if(!L.length)return`<div class="head"><h1>Analyses</h1></div>${ctl()}<p class="empty">Pas encore de lives sur cette période.</p>`;
+  const L=sel(0);
+  const bars=(G,lab)=>{const mx=Math.max(1,...G.map(x=>x.avg));return G.map((g,i)=>`<div class="br"><span>${i==0&&G.length>1?'⭐ ':''}<b>${lab?lab(g.k):esc(g.k)}</b> <small class="mu">${plur(g.n,'live')}</small></span><div class="bar"><i style="width:${g.avg/mx*100}%"></i></div><span class="bv">${pp(g.avg)}</span></div>`).join('')};
+  const tab=(t,lb,G)=>`<h2 style="margin-top:22px">${t}</h2><div class="tw"><table><thead><tr><th>${lb}</th><th>Lives</th><th>Personnes en moyenne</th><th>Vues par heure</th><th>Followers par heure</th><th>Diamants par heure</th><th>Temps passé par personne</th><th>Followers pour 100 personnes</th></tr></thead><tbody>${G.map(g=>`<tr><td>${esc(g.k)}</td><td>${g.n}</td><td>${nf(g.avg)}</td><td>${nf(g.vph)}</td><td>${nf(g.fph)}</td><td>${nf(g.dph)}</td><td>${fw(g.w)}</td><td>${nf(g.conv)}</td></tr>`).join('')}</tbody></table></div>`;
+  if(!L.length)return`<div class="head"><h1>Ce qui marche</h1></div>${ctl()}<p class="empty">Il n’y a pas encore de live sur cette période.</p>`;
   const T=tips(L),rt=L.slice().sort((a,b)=>ts(b)-ts(a)).slice(0,10);
-  return`<div class="head"><h1>Analyses<br><span>Ce qui marche vraiment.</span></h1></div>${ctl()}
-  <section style="margin-top:20px"><h2>Conseils<small>d’après tes lives de la période</small></h2>${T===null?`<p class="mu">Il faut au moins 6 lives sur la période (${L.length} ici). Essaie la période « Tout ».</p>`:T?`<ul class="l">${T}</ul>`:'<p class="mu">Aucun écart net pour l’instant : tes lives se ressemblent. Reviens avec plus de données.</p>'}<p class="note">Indicatif : sur peu de lives, un écart peut venir du hasard. Conversion : nouveaux followers pour 100 spectateurs uniques.</p></section>`+
-   tab('Par contenu','Contenu',grp(L,l=>l.g))+tab('Par jour','Jour',grp(L,l=>DJ[wd(l.date)]))+tab('Par créneau','Créneau',grp(L,l=>SL[slot(l.time)]))+
-   `<section><h2>Rétention et engagement<small>10 derniers lives</small></h2><div class="tw"><table><thead><tr><th>Live</th><th>Rétention</th><th>Commentaires / actif</th><th>J’aime / actif</th><th>Actifs / uniques</th></tr></thead><tbody>${rt.map(l=>`<tr class="r" tabindex="0" data-id="${l.id}"><td>${fd(l.date)} · ${esc(l.g)}</td><td>${ret(l)!=null?nf(ret(l))+' %':'—'}</td><td>${l.ac?nf(l.c/l.ac):'—'}</td><td>${l.ac?nf(l.l/l.ac):'—'}</td><td>${l.u?nf(Math.min(100,l.ac/l.u*100))+' %':'—'}</td></tr>`).join('')}</tbody></table></div><p class="note">Rétention : durée de visionnage moyenne ÷ durée du live (un live long retient mécaniquement moins en pourcentage).</p></section>`;
+  const gJ=grp(L,l=>wd(l.date)),gS=grp(L,l=>slot(l.time)),gC=grp(L,l=>l.g);
+  return`<div class="head"><h1>Ce qui marche<br><span>Pour choisir quand et comment faire tes lives.</span></h1></div>${ctl()}
+  <section style="margin-top:20px"><h2>Mes conseils</h2>${T===null?`<p class="mu">Il faut au moins 6 lives sur cette période pour te donner des conseils (tu en as ${L.length}). Essaie « Tout ».</p>`:T?`<ul class="l">${T}</ul>`:'<p class="mu">Rien de précis pour l’instant : tous tes lives se ressemblent. Reviens quand tu en auras plus.</p>'}<p class="note">Ce sont des idées à tester, pas des règles. Avec peu de lives, une différence peut venir du hasard.</p></section>
+  <section><h2>Quand ça marche le mieux<small>nombre de personnes qui regardent en moyenne</small></h2>
+   <h2 style="font-size:16px;color:var(--mu);margin-top:6px">Quel jour ?</h2>${bars(gJ,k=>DJC[+k])}
+   <h2 style="font-size:16px;color:var(--mu);margin-top:22px">À quel moment de la journée ?</h2>${bars(gS,k=>SLH[+k])}
+   <h2 style="font-size:16px;color:var(--mu);margin-top:22px">Quel type de live ?</h2>${bars(gC)}
+   <p class="note">Plus la barre est longue, plus il y avait de monde. ⭐ = le meilleur.</p></section>
+  <section><div class="ctl" style="margin:0"><button class="btn" data-act="det">${ui.det?'Cacher les détails':'Voir les détails (pour les curieux)'}</button></div>
+  ${ui.det?`${tab('Détail par type de live','Live',gC)}${tab('Détail par jour','Jour',grp(L,l=>DJC[wd(l.date)]))}${tab('Détail par moment de la journée','Moment',grp(L,l=>SLH[slot(l.time)]))}
+  <h2 style="margin-top:22px">Les gens restent-ils longtemps ?<small>tes 10 derniers lives</small></h2><div class="tw"><table><thead><tr><th>Live</th><th>Part du live regardée</th><th>Messages par personne active</th><th>J’aime par personne active</th><th>Personnes actives sur le total</th></tr></thead><tbody>${rt.map(l=>`<tr class="r" tabindex="0" data-id="${l.id}"><td>${fd(l.date)} · ${esc(l.g)}</td><td>${l.w&&l.d?nf(Math.min(100,l.w/(l.d*60)*100))+' %':'—'}</td><td>${l.ac?nf(l.c/l.ac):'—'}</td><td>${l.ac?nf(l.l/l.ac):'—'}</td><td>${l.u?nf(Math.min(100,l.ac/l.u*100))+' %':'—'}</td></tr>`).join('')}</tbody></table></div><p class="note">« Part du live regardée » : le temps passé par chaque personne divisé par la durée du live. Un live long donne forcément un petit pourcentage.</p>`:''}</section>`;
 }
 function vData(){
-  const gi=(k,t,lo,hi)=>`<label>${t}<input type="number" min="${lo}" max="${hi}" data-g="${k}" value="${S.goal[k]}"></label>`;
-  return`<div class="head"><h1>Données</h1></div>
-  <section><h2>Objectif</h2><div class="set">${gi('t','Objectif final (abonnés)',1,1e9)}${gi('s','Abonnés au départ (avant ton 1er live enregistré)',0,1e9)}<label>Paliers intermédiaires<input type="text" data-g="steps" value="${S.goal.steps.join(', ')}" placeholder="1000, 1500, 2000"></label>${gi('wk','Objectif hebdo (jours de live par semaine)',1,7)}</div><p class="note">Le total d’abonnés = abonnés au départ + nouveaux followers de chaque live. Si tu renseignes « Total d’abonnés » dans un live, ce chiffre fait foi à partir de là.</p></section>
-  <section><h2>Sauvegarde</h2><div class="ctl" style="margin:0"><button class="btn" data-act="expJ">Exporter en JSON</button><button class="btn" data-act="expC">Exporter en CSV</button><button class="btn" data-act="imp">Importer un JSON</button></div><p class="note">L’import accepte aussi les anciens exports : les lives Twitch sont ignorés.</p></section>
-  <section><h2>Zone sensible</h2><div class="ctl" style="margin:0"><button class="btn" data-act="demo">Charger des exemples</button><button class="btn d" data-act="clear">Tout effacer</button></div></section>`;
+  const gi=(k,t,h,lo,hi)=>`<label><span>${t}<small>${h}</small></span><input type="number" min="${lo}" max="${hi}" data-g="${k}" value="${S.goal[k]}"></label>`;
+  return`<div class="head"><h1>Réglages</h1></div>
+  <section><h2>Ton objectif</h2><div class="set">${gi('t','Ton grand objectif','Le nombre d’abonnés que tu veux atteindre.',1,1e9)}${gi('s','Tes abonnés au départ','Combien tu en avais avant ton premier live enregistré.',0,1e9)}<label><span>Tes étapes<small>Des petits objectifs, séparés par des virgules.</small></span><input type="text" data-g="steps" value="${S.goal.steps.join(', ')}" placeholder="1000, 1500, 2000"></label>${gi('wk','Jours de live par semaine','Combien de jours par semaine tu veux faire un live.',1,7)}</div><p class="note">Ton nombre d’abonnés = tes abonnés au départ + les nouveaux followers de chaque live. Si tu écris « Ton total d’abonnés » dans un live, c’est ce chiffre qui compte à partir de là.</p></section>
+  <section><h2>Copie de sauvegarde</h2><div class="ctl" style="margin:0"><button class="btn" data-act="expJ">Faire une copie de mes données</button><button class="btn" data-act="expC">Exporter pour Excel (CSV)</button><button class="btn" data-act="imp">Remettre une copie</button></div><p class="note">Pour remettre une copie, choisis le fichier créé par « Faire une copie de mes données ». Les anciens lives Twitch sont ignorés.</p></section>
+  <section><h2>Attention</h2><div class="ctl" style="margin:0"><button class="btn" data-act="demo">Charger des exemples</button><button class="btn d" data-act="clear">Tout effacer</button></div><p class="note">« Tout effacer » supprime tous tes lives, et on ne peut pas revenir en arrière.</p></section>`;
 }
 function render(){
   TR=track();RB=recBadges();
@@ -396,17 +433,17 @@ $('#f').onsubmit=e=>{
   const o={id:ed?ed.id:uid(),date:v.date,time:v.time,g:v.g.trim().slice(0,60),note:v.note.trim().slice(0,120),w};
   FK.forEach(k=>o[k]=pi(k));
   const wt=String(v.w||'').trim();
-  const bad=!o.g?'Indique le titre ou le contenu du live.'
+  const bad=!o.g?'Écris un titre pour ton live.'
    :o.d<1?'La durée doit être d’au moins 1 minute.'
-   :new Date(o.date+'T'+o.time)>new Date()?'Le live ne peut pas être dans le futur.'
-   :FK.some(k=>o[k]<0)?'Les valeurs ne peuvent pas être négatives.'
-   :(wt&&!w&&!/^0+$/.test(wt))?'Durée de visionnage illisible : écris par exemple « 1 m 26 s » ou « 86 ».'
-   :o.a>o.k?'La moyenne de spectateurs ne peut pas dépasser le pic.'
-   :o.u>o.v?'Les spectateurs uniques ne peuvent pas dépasser le total des vues.'
-   :o.ac>o.u?'Les spectateurs actifs ne peuvent pas dépasser les spectateurs uniques.'
-   :(o.ta>0&&o.ta<o.fo)?'Le total d’abonnés ne peut pas être inférieur aux nouveaux followers.':'';
+   :new Date(o.date+'T'+o.time)>new Date()?'Ce live n’a pas encore eu lieu : choisis une date et une heure déjà passées.'
+   :FK.some(k=>o[k]<0)?'Les chiffres ne peuvent pas être négatifs.'
+   :(wt&&!w&&!/^0+$/.test(wt))?'Je ne comprends pas le temps de visionnage. Écris-le comme sur TikTok, par exemple « 1 m 26 s ».'
+   :o.a>o.k?'La moyenne de spectateurs ne peut pas être plus grande que le plus grand nombre de spectateurs. Vérifie ces deux chiffres.'
+   :o.u>o.v?'Il ne peut pas y avoir plus de personnes différentes que de vues. Vérifie ces deux chiffres.'
+   :o.ac>o.u?'Il ne peut pas y avoir plus de personnes actives que de personnes différentes. Vérifie ces deux chiffres.'
+   :(o.ta>0&&o.ta<o.fo)?'Ton total d’abonnés ne peut pas être plus petit que tes nouveaux followers.':'';
   if(bad){$('#fe').textContent=bad;return}
-  const edit=!!ed;S.lives=ed?S.lives.map(x=>x.id==ed.id?o:x):[...S.lives,o];save();$('#dlg').close();render();toast(edit?'Live modifié.':'Live ajouté.');
+  const edit=!!ed;S.lives=ed?S.lives.map(x=>x.id==ed.id?o:x):[...S.lives,o];save();$('#dlg').close();render();toast(edit?'Live modifié.':'Live enregistré. Bravo !');
 };
 $('#cancel').onclick=()=>$('#dlg').close();
 $('#dlg').addEventListener('mousedown',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
@@ -416,25 +453,27 @@ $('#del').onclick=()=>{const x=ed;S.lives=S.lives.filter(l=>l.id!=x.id);save();$
 const dl_=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 const acts={
   new:()=>openF(),
+  all:()=>{ui.all=!ui.all;render()},
+  det:()=>{ui.det=!ui.det;render()},
   expJ:()=>dl_('statik-'+iso(new Date())+'.json',JSON.stringify(S,null,2),'application/json'),
   expC:()=>{const q=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return/[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
     const H=['Date','Heure','Contenu','Durée (min)','Total des vues','Diamants','Donateurs','Nouveaux followers','Total d\'abonnés','Commentaires',"J'aime",'Partages','Spectateurs uniques','Spectateurs actifs','Durée de visionnage moyenne (s)','Pic de spectateurs','Moyenne de spectateurs','Note'];
     dl_('statik-'+iso(new Date())+'.csv','﻿'+[H.join(';')].concat(S.lives.map(l=>[l.date,l.time,l.g,l.d,l.v,l.di,l.dn,l.fo,l.ta||'',l.c,l.l,l.sh,l.u,l.ac,l.w,l.k,l.a,l.note].map(q).join(';'))).join('\r\n'),'text/csv')},
   imp:()=>$('#file').click(),
-  demo:()=>{if(S.lives.length&&!confirm('Les exemples remplaceront tes lives actuels. Continuer ?'))return;
+  demo:()=>{if(S.lives.length&&!confirm('Les exemples vont remplacer tes lives actuels. Continuer ?'))return;
     const g=['Beatmaking','Discussion','Valorant','EA FC 26'];
     S.lives=Array.from({length:18},(_,i)=>{const a=Math.round(3+i*1.1+(i*7%4)),u=a*(14+i%5*4),v=Math.round(u*1.15)+i%7,di=(i%4)*Math.round(a/2);
       return norm({g:g[i%4],date:iso(new Date(Date.now()-(40-i*2.2)*864e5)),time:['21:00','15:30','20:30','23:15'][i%4],d:60+(i*17%90),v,u,ac:Math.round(u*.07),k:Math.round(a*2.2)+2,a,fo:Math.round(a/3)+i%3,di,dn:di?1+i%3:0,c:Math.round(v*.9),l:v*(20+i%7*6),sh:i%5==0?1:0,w:40+(i*13%80)})});
     save();render();toast('Exemples chargés.')},
-  clear:()=>{if(confirm('Tout effacer ? Tes lives seront supprimés définitivement.')){S.lives=[];save();render()}}
+  clear:()=>{if(confirm('Tout effacer ? Tous tes lives seront supprimés pour toujours.')){S.lives=[];save();render()}}
 };
 $('#file').onchange=async e=>{
   const fl=e.target.files[0];if(!fl)return;
   try{const d=JSON.parse(await fl.text()),ids=new Set(S.lives.map(l=>l.id)),src=Array.isArray(d.lives)?d.lives:[];let n=0;
     src.forEach(l=>{const o=norm(l);if(o&&!ids.has(o.id)){S.lives.push(o);ids.add(o.id);n++}});
     const g=d.goal||(d.goals&&d.goals.tiktok);if(g)S.goal=mgoal(g);
-    save();render();toast(n+' live'+(n>1?'s':'')+' importé'+(n>1?'s':'')+(src.length-n?' · '+(src.length-n)+' ignoré'+(src.length-n>1?'s':'')+' (Twitch, doublons ou invalides)':'')+'.')}
-  catch(x){alert('Fichier illisible : choisis un export JSON de Statik.')}e.target.value='';
+    save();render();toast(plur(n,'live')+' remis'+(n>1?'s':'')+(src.length-n?' · '+(src.length-n)+' ignoré'+(src.length-n>1?'s':'')+' (Twitch, déjà présents ou incomplets)':'')+'.')}
+  catch(x){alert('Je n’arrive pas à lire ce fichier. Choisis une copie créée par Statik.')}e.target.value='';
 };
 const main=$('#main');
 main.onclick=e=>{
@@ -465,7 +504,7 @@ $('#out').onclick=()=>fb.au.signOut(fb.auth);
     if(!u){uid_=null;synced=false;S=blank();$('#app').hidden=true;$('#auth').hidden=false;return}
     uid_=u.uid;who=(u.email||'').split('@')[0];synced=false;S=blank();
     try{const d=await fb.fs.getDoc(fb.fs.doc(fb.db,'users',uid_));if(d.exists())merge(d.data());synced=true}catch(e){}
-    start();if(!synced)toast('Impossible de charger tes données : modifications désactivées.');
+    start();if(!synced)toast('Je n’arrive pas à charger tes données : tu ne peux pas modifier pour l’instant.');
   })}
   else{try{merge(JSON.parse(localStorage.getItem('statik-v3')||localStorage.getItem('statik-v2')))}catch(e){}start()}
 })();
