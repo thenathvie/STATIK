@@ -154,30 +154,16 @@ form.f h2{margin:0}
 <input type="file" id="file" accept=".json" hidden>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <script type="module">
-/* Pour activer les comptes : remplace null par la config de ton app web Firebase (projet statik-76759), par exemple
-   firebase:{apiKey:"…",authDomain:"statik-76759.firebaseapp.com",projectId:"statik-76759",storageBucket:"…",messagingSenderId:"…",appId:"…"}
-   Tant que c'est null, l'app marche sans compte : les données restent dans le navigateur. */
-const CFG=// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
-
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyA0t20eWuyEq83qCfS1gD8tM74Abi-L-hc",
-  authDomain: "statik-76759.firebaseapp.com",
-  projectId: "statik-76759",
-  storageBucket: "statik-76759.firebasestorage.app",
-  messagingSenderId: "904148403464",
-  appId: "1:904148403464:web:710f3a7ef7d1029c0b58bd",
-  measurementId: "G-FWYWBKYXYF"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+/* Config Firebase (projet statik-76759). Ces valeurs ne sont pas secrètes : la protection des données vient des règles Firestore.
+   Mets firebase:null pour utiliser l'app sans compte (données gardées dans le navigateur). */
+const CFG={name:'Nathan',firebase:{
+  apiKey:"AIzaSyA0t20eWuyEq83qCfS1gD8tM74Abi-L-hc",
+  authDomain:"statik-76759.firebaseapp.com",
+  projectId:"statik-76759",
+  storageBucket:"statik-76759.firebasestorage.app",
+  messagingSenderId:"904148403464",
+  appId:"1:904148403464:web:710f3a7ef7d1029c0b58bd"
+}};
 const SL=['Matin','Après-midi','Soirée','Nuit'],SLH=['Matin (5 h – 12 h)','Après-midi (12 h – 18 h)','Soirée (18 h – 23 h)','Nuit (23 h – 5 h)'],SLA=['le matin','l’après-midi','la soirée','la nuit'];
 const DJ=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],DJF=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'],DJC=DJF.map(x=>x[0].toUpperCase()+x.slice(1));
 const PL={7:'les 7 derniers jours',30:'les 30 derniers jours',90:'les 90 derniers jours',0:'depuis le début'};
@@ -237,7 +223,8 @@ async function initFb(){
 const AERR={'auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'E-mail ou mot de passe incorrect.','auth/invalid-login-credentials':'E-mail ou mot de passe incorrect.',
   'auth/email-already-in-use':'Cette adresse e-mail a déjà un compte. Essaie de te connecter.','auth/weak-password':'Le mot de passe doit avoir au moins 6 caractères.','auth/invalid-email':'Cette adresse e-mail n’est pas valide.',
   'auth/missing-password':'Écris ton mot de passe.','auth/missing-email':'Écris ton adresse e-mail.','auth/too-many-requests':'Trop d’essais. Attends un peu, puis réessaie.','auth/network-request-failed':'Pas de connexion internet. Réessaie plus tard.',
-  'auth/operation-not-allowed':'La connexion par e-mail n’est pas activée dans Firebase.','auth/unauthorized-domain':'Ce site n’est pas autorisé dans Firebase (Authentication, Paramètres, Domaines autorisés).'};
+  'auth/operation-not-allowed':'La connexion par e-mail n’est pas activée dans Firebase.','auth/unauthorized-domain':'Ce site n’est pas autorisé dans Firebase (Authentication, Paramètres, Domaines autorisés).',
+  'auth/operation-not-supported-in-this-environment':'La connexion ne marche pas depuis un fichier ouvert sur l’ordinateur. Ouvre Statik depuis son adresse en ligne (https://…).'};
 const aerr=x=>AERR[x&&x.code]||'Une erreur est survenue. Réessaie.';
 const err=m=>{$('#ae').textContent=m;$('#ai').textContent=''},okm=m=>{$('#ai').textContent=m;$('#ae').textContent=''};
 function setAm(m){am=m;const up=m=='up';document.querySelectorAll('#am button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.am==m));
